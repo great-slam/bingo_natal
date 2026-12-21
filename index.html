@@ -53,7 +53,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
 .kick{margin:0;font:700 12.5px/1.4 Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2)}
 .cv h1{margin:4px 0 26px;font:800 clamp(32px,10vw,48px)/1 Cinzel,serif;letter-spacing:.04em}
 .cv h1 em{font:italic 500 .6em 'Playfair Display',serif;letter-spacing:0;color:var(--gold2);-webkit-text-fill-color:var(--gold2);margin-left:.22em}
-.photo{position:relative;margin:0 auto;width:clamp(170px,min(86vw,100vh - 420px),370px);width:clamp(170px,min(86vw,100svh - 420px),370px);padding:7px;border-radius:22px;background:linear-gradient(145deg,#fff2c4,#c9a34a 35%,#8a6a24 60%,#f3dc9a);box-shadow:0 0 0 5px var(--bg),0 0 0 6px rgba(214,178,94,.45),0 30px 70px rgba(0,0,0,.7)}
+.photo{position:relative;margin:0 auto;width:clamp(160px,min(86vw,100vh - 480px),370px);width:clamp(160px,min(86vw,100svh - 480px),370px);padding:7px;border-radius:22px;background:linear-gradient(145deg,#fff2c4,#c9a34a 35%,#8a6a24 60%,#f3dc9a);box-shadow:0 0 0 5px var(--bg),0 0 0 6px rgba(214,178,94,.45),0 30px 70px rgba(0,0,0,.7)}
 .photo img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px}
 .photo::after{content:"";position:absolute;inset:7px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),inset 0 -60px 60px -30px rgba(0,0,0,.35);pointer-events:none}
 .orn{position:absolute;left:50%;top:-20px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--bg);box-shadow:0 0 0 2px var(--gold);z-index:2}
@@ -99,9 +99,15 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
 .steps li>span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gg);color:#2a1d05;font:800 18px 'Playfair Display',serif}
 .steps b{display:block;font-size:16.5px;color:var(--ivory)}
 .steps p{margin:2px 0 0;font-size:14.5px;line-height:1.45;color:var(--muted)}
-.cvbar{position:sticky;bottom:0;margin-top:26px;padding:12px 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(6,20,14,0),rgba(6,20,14,.94) 30%)}
-.cvgo{width:100%;min-height:58px;font-size:18px}
-.cvnote{margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.cvend{margin-top:26px;padding:0 0 max(28px,env(safe-area-inset-bottom))}
+.more{display:grid;justify-items:center;gap:2px;margin:18px auto 0;padding:10px 22px 6px;border:1px solid var(--line);border-radius:18px;background:rgba(12,45,32,.6);color:var(--gold2);transition:opacity .4s}
+.more span{font:800 15px Manrope}
+.more small{font-size:12.5px;color:var(--muted)}
+.more svg{width:26px;height:26px;animation:nudge 1.1s ease-in-out infinite}
+.more.gone{opacity:0;pointer-events:none}
+.cvgo{width:100%;min-height:58px;padding:0 12px;font-size:clamp(16px,4.6vw,18px);margin-top:16px}
+.cvnote{margin:8px 0 0;font-size:13.5px;color:var(--muted)}.cvnote:empty{display:none}
+@keyframes nudge{50%{transform:translateY(7px)}}
 </style>
 <section id="cover" aria-label="Capa do Bingo de Natal">
   <div class="cv">
@@ -111,7 +117,11 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
     <p class="when">24 de dezembro, às 22h</p>
     <div id="cdBox"><div class="cd" id="cd"><div><b id="cdD">–</b><span>dias</span></div><div><b id="cdH">–</b><span>horas</span></div><div><b id="cdM">–</b><span>min</span></div><div><b id="cdS">–</b><span>seg</span></div></div></div>
 
-    <div class="cvsec">
+    <button class="btn cvgo" id="coverGo">Escolher meu nome e ver a cartela</button>
+    <p class="cvnote" id="cvNote"></p>
+    <button class="more" id="moreB" type="button"><span>Role para ver mais</span><small>Número da sorte · Prêmios · Como funciona</small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+
+    <div class="cvsec" id="cvFirst">
       <h2 class="cvh">Seu número da sorte</h2>
       <p>Gire o globo e descubra o número que vai te acompanhar na noite.</p>
       <button class="globe" id="luckyB" aria-label="Girar o globo e sortear meu número da sorte"><span class="glass"><i style="--c:#b3122e;--x:59px;--y:77px;--dx:-2px;--dy:4px;--d:-0.10s"></i><i style="--c:#0f7a4a;--x:123px;--y:126px;--dx:-11px;--dy:-5px;--d:-1.17s"></i><i style="--c:#b8901f;--x:82px;--y:85px;--dx:-13px;--dy:-14px;--d:-0.87s"></i><i style="--c:#1f4fa8;--x:26px;--y:88px;--dx:-12px;--dy:1px;--d:-0.85s"></i><i style="--c:#6b2a7a;--x:123px;--y:73px;--dx:-7px;--dy:4px;--d:-1.25s"></i><i style="--c:#b3122e;--x:25px;--y:108px;--dx:-13px;--dy:-9px;--d:-0.09s"></i><i style="--c:#0f7a4a;--x:127px;--y:75px;--dx:-5px;--dy:-3px;--d:-0.29s"></i><i style="--c:#b8901f;--x:33px;--y:97px;--dx:3px;--dy:5px;--d:-0.36s"></i><i style="--c:#1f4fa8;--x:92px;--y:82px;--dx:-3px;--dy:-13px;--d:-1.10s"></i><i style="--c:#6b2a7a;--x:26px;--y:65px;--dx:5px;--dy:-10px;--d:-0.99s"></i><i style="--c:#b3122e;--x:86px;--y:112px;--dx:10px;--dy:-6px;--d:-0.93s"></i><i style="--c:#0f7a4a;--x:76px;--y:104px;--dx:-5px;--dy:-9px;--d:-1.59s"></i><i style="--c:#b8901f;--x:107px;--y:89px;--dx:-12px;--dy:2px;--d:-0.60s"></i><i style="--c:#1f4fa8;--x:81px;--y:101px;--dx:9px;--dy:-2px;--d:-0.58s"></i></span><span class="stand"></span><span class="tap">Toque para girar</span></button>
@@ -136,9 +146,8 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
       </ol>
     </div>
 
-    <div class="cvbar">
-      <button class="btn cvgo" id="coverGo">Escolher meu nome e ver a cartela</button>
-      <p class="cvnote" id="cvNote">Já dá para escolher seu nome e conhecer a sua cartela.</p>
+    <div class="cvend">
+      <button class="btn cvgo" id="coverGo2">Escolher meu nome e ver a cartela</button>
     </div>
   </div>
 </section>
@@ -1430,7 +1439,7 @@ function tick() {
     if (!cdDone) {
       cdDone = true;
       $('#cdBox').innerHTML = '<p class="cdnow">Chegou a hora!</p>';
-      $('#coverGo').textContent = 'Entrar no bingo';
+      $('#coverGo').textContent = 'Entrar no bingo'; $('#coverGo2').textContent = 'Entrar no bingo';
       $('#cvNote').textContent = 'Boa sorte a todos!';
       if (!$('#cover').hidden) { confetti(); chime([784, 988, 1175, 1568]); setTimeout(closeCover, 6000); }
     }
@@ -1445,6 +1454,9 @@ function tick() {
 }
 if (!$('#cover').hidden) { tick(); cdTimer = setInterval(tick, 1000); }
 $('#coverGo').addEventListener('click', closeCover);
+$('#coverGo2').addEventListener('click', closeCover);
+$('#moreB').addEventListener('click', () => $('#cvFirst').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
+$('#cover').addEventListener('scroll', () => $('#moreB').classList.toggle('gone', $('#cover').scrollTop > 60), { passive: true });
 let rolling = false;
 function luckyShow(n, fresh) {
   $('#luckyB').classList.add('has');
