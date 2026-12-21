@@ -132,7 +132,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
       <ol class="steps">
         <li><span>1</span><div><b>Toque no seu nome</b><p>Sua cartela aparece no celular. Cada pessoa tem uma cartela diferente.</p></div></li>
         <li><span>2</span><div><b>Acompanhe o sorteio</b><p>As bolas aparecem na hora em todos os celulares. Quando sair um número da sua cartela, ele brilha: toque nele para marcar. O celular vibra.</p></div></li>
-        <li><span>3</span><div><b>Ganhe os prêmios</b><p>Quem completar primeiro a Linha, depois os Quatro cantos, a Moldura e a Cartela cheia leva R$ 50 em cada. Empate divide o prêmio.</p></div></li>
+        <li><span>3</span><div><b>Ganhe os prêmios</b><p>Quem completar primeiro a Linha, depois os Quatro cantos, a Moldura e a Cartela cheia leva R$ 50 em cada. Se duas pessoas completarem na mesma bola, cada uma recebe uma bola de desempate: o maior número leva o prêmio.</p></div></li>
       </ol>
     </div>
 
@@ -265,7 +265,7 @@ input[type=text]::placeholder{color:#7f9286}
       <li>Toque no seu nome para receber sua cartela.</li>
       <li>O anfitrião sorteia as bolas; elas aparecem em todos os celulares na hora.</li>
       <li>Quando sair um número da sua cartela, ele brilha: toque nele para marcar. O celular vibra quando você acerta.</li>
-      <li>São 4 prêmios em sequência, com as mesmas bolas: Linha, Quatro cantos, Moldura e Cartela cheia. Quem completar primeiro cada um ganha R$ 50 (empate divide o prêmio).</li>
+      <li>São 4 prêmios em sequência, com as mesmas bolas: Linha, Quatro cantos, Moldura e Cartela cheia. Quem completar primeiro cada um ganha R$ 50. Se houver empate na mesma bola, uma bola de desempate para cada um decide: o maior número leva.</li>
     </ol></details>
   </div>
 
@@ -446,11 +446,19 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
 .mini i.win{box-shadow:0 0 0 2px var(--gold2)}
 .mini i svg{width:55%;color:var(--gold2)}
 .mini i.free{background:none}
-#win{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 40%,rgba(60,20,8,.55),rgba(2,8,5,.92))}
+#win{position:fixed;inset:0;z-index:20;display:grid;place-items:center;overflow-y:auto;padding:24px;background:radial-gradient(circle at 50% 35%,rgba(40,30,8,.96),rgba(2,8,5,.98));-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 #win .box{text-align:center;max-width:460px}
-#win h3{margin:0;font:700 clamp(54px,17vw,96px)/1 Cinzel,serif;letter-spacing:.06em;animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
+#win h3{margin:0;font:800 clamp(40px,14vw,92px)/1.05 Cinzel,serif;letter-spacing:.06em;animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
 #win .who{margin:16px 0 6px;font:700 clamp(24px,7vw,34px)/1.2 'Playfair Display',serif}
 #win .sub{margin:0 0 24px;color:var(--gold2)}
+.tiebox{display:grid;gap:10px;margin:4px auto 22px;max-width:340px}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(12,45,32,.75);text-align:left;transition:border-color .3s,background .3s,opacity .3s}
+.tr>span{font:700 18px/1.2 Manrope;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tr .slot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:2px dashed rgba(214,178,94,.5);color:var(--gold2);font:800 22px 'Playfair Display',serif;animation:glow 1s ease-in-out infinite alternate}
+.tr .ball{--s:52px;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.tr.top{border-color:var(--gold2);background:rgba(214,178,94,.22);box-shadow:0 0 24px rgba(243,220,154,.35)}
+.tr.top>span::after{content:"  leva!";color:var(--gold2);font-size:15px}
+.tr.out{opacity:.5}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:21}
 #toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,220%);visibility:hidden;z-index:30;padding:12px 18px;border-radius:14px;background:#f3e6c2;color:#1c1712;font-weight:600;font-size:14.5px;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .3s;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible}
@@ -464,11 +472,24 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
   <div class="mini" id="pkGrid"></div>
   <menu><button class="btn" value="ok">Fechar</button></menu>
 </form></dialog>
+<style>
+#mach{position:fixed;inset:0;z-index:19;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 38%,rgba(30,70,50,.97),rgba(2,8,5,.98));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mbox{text-align:center;width:min(92vw,440px)}
+#mcv{display:block;width:100%;aspect-ratio:1/1.12}
+.mcap{margin:4px 0 0;font:800 clamp(26px,8vw,40px)/1.1 Cinzel,serif;letter-spacing:.05em;background:var(--gg);-webkit-background-clip:text;background-clip:text;color:transparent;min-height:1.1em}
+.mskip{margin:10px 0 0;font-size:13px;color:var(--muted)}
+</style>
+<div id="mach" hidden><div class="mbox">
+  <canvas id="mcv" aria-hidden="true"></canvas>
+  <p class="mcap" id="mcap" aria-live="polite"></p>
+  <p class="mskip">Toque para pular</p>
+</div></div>
 <div id="win" hidden><div class="box">
   <h3 class="gold" id="winH">BINGO!</h3>
   <p class="who" id="winWho"></p>
   <p class="sub" id="winSub"></p>
   <p class="sub" id="winNext" style="color:var(--ivory);margin-top:-14px"></p>
+  <div class="tiebox" id="tieBox" hidden></div>
   <button class="btn" id="winX">Fechar</button>
 </div></div>
 <canvas id="fx" hidden></canvas>
@@ -740,7 +761,7 @@ function renderHist(sel, block) {
   const many = h.some(x => x.round !== h[0].round);
   let html = h.map(x => {
     const each = x.each ?? (x.prize ?? prizeOf(S)) / x.names.length;
-    return `<div><span>${many ? `Jogo ${x.round} · ` : ''}${esc(MODES[x.mode]?.name || x.mode)}</span><b>${esc(x.names.join(', '))} · ${money(each)}${x.names.length > 1 ? ' cada' : ''}</b></div>`;
+    return `<div><span>${many ? `Jogo ${x.round} · ` : ''}${esc(MODES[x.mode]?.name || x.mode)}${x.tie ? ' <small class="muted">(desempate)</small>' : ''}</span><b>${esc(x.names.join(', '))} · ${money(each)}${x.names.length > 1 ? ' cada' : ''}</b></div>`;
   }).join('');
   if (S.done || many) {
     const tot = {};
@@ -889,13 +910,42 @@ function confetti() {
   };
   requestAnimationFrame(f);
 }
-function showPrize(entries) {
+let prizeRun = 0;
+async function showPrize(entries) {
+  const run = ++prizeRun;
+  const tb = $('#tieBox'); tb.hidden = true; tb.innerHTML = '';
+  for (const tieE of entries.filter(e => e.tie && e.tie.length > 1)) {
+    $('#winH').textContent = `Empate · ${MODES[tieE.mode].name}`;
+    const nm = tieE.tie.map(t => t.name);
+    $('#winWho').textContent = `${nm.slice(0, -1).join(', ')} e ${nm[nm.length - 1]} completaram ${MODES[tieE.mode].name} na mesma bola`;
+    $('#winSub').textContent = 'Bola de desempate: o maior número leva';
+    $('#winNext').textContent = '';
+    tb.innerHTML = tieE.tie.map((t, i) => `<div class="tr" id="tr${i}"><span>${esc(t.name)}</span><div class="slot">?</div></div>`).join('');
+    tb.hidden = false; $('#win').hidden = false;
+    chime([660, 880]);
+    speak([{ t: 'Empate!', rate: .9, pitch: 1.1 }, 'Bola de desempate. O maior número leva.']);
+    await sleep(reduce ? 300 : 2200);
+    for (let i = 0; i < tieE.tie.length; i++) {
+      if (run !== prizeRun) return;
+      const t = tieE.tie[i];
+      $(`#tr${i} .slot`).outerHTML = ballHTML(t.n);
+      chime([988]); haptic();
+      speak(`${t.name}: ${t.n}`);
+      await sleep(reduce ? 300 : 1700);
+    }
+    if (run !== prizeRun) return;
+    const topId = tieE.ids[0];
+    tieE.tie.forEach((t, i) => $(`#tr${i}`).classList.add(t.id === topId ? 'top' : 'out'));
+    speak(`${tieE.names[0]} leva ${MODES[tieE.mode].name}!`);
+    await sleep(reduce ? 300 : 2200);
+    if (run !== prizeRun) return;
+  }
   const myId = me()?.id;
   const mine = entries.filter(e => (e.ids || []).includes(myId));
   const all = [...new Set(entries.flatMap(e => e.names))];
   $('#winH').textContent = 'BINGO!';
   $('#winWho').textContent = mine.length ? `Você ganhou ${money(mine.reduce((a, e) => a + (e.each ?? e.prize / e.names.length), 0))}!` : all.join(' · ');
-  $('#winSub').textContent = entries.map(e => `${MODES[e.mode].name} · ${money(e.each ?? e.prize)}${e.names.length > 1 ? ' cada' : ''}`).join('  +  ');
+  $('#winSub').textContent = entries.map(e => `${MODES[e.mode].name} · ${money(e.each ?? e.prize)}${e.names.length > 1 ? ' cada' : ''}${e.tie ? ' · no desempate' : ''}`).join('  +  ');
   $('#winNext').textContent = S.done ? 'Fim do bingo! Veja os prêmios da noite.' : `Agora valendo: ${MODES[S.mode].name}`;
   $('#win').hidden = false;
   chime([784, 988, 1175, 1568]);
@@ -903,6 +953,7 @@ function showPrize(entries) {
   confetti();
 }
 function showWin(list) {
+  $('#tieBox').hidden = true;
   const mine = list.some(p => p.id === me()?.id);
   $('#winH').textContent = 'BINGO!';
   $('#winWho').textContent = mine ? (list.length > 1 ? `Você e ${list.filter(p => p.id !== me().id).map(p => p.name).join(', ')}!` : 'Você ganhou!') : list.map(p => p.name).join(' · ');
@@ -911,6 +962,114 @@ function showWin(list) {
   chime([784, 988, 1175, 1568]);
   speak(`Bingo! ${list.map(p => p.name).join(' e ')}`);
   confetti();
+}
+
+/* ---------- máquina de sorteio (globo de arame) ---------- */
+const M = (() => {
+  let cv, x, W = 0, H = 0, raf = 0, last = 0, phase = 0, omega = 0, target = 0, balls = [], out = null, cx, cy, R, br, trayY, skip = false, waiters = [];
+  const dark = c => '#' + [1, 3, 5].map(i => Math.round(parseInt(c.slice(i, i + 2), 16) * .38).toString(16).padStart(2, '0')).join('');
+  const brass = (x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, '#fff2c4'); g.addColorStop(.45, '#d6b25e'); g.addColorStop(1, '#7a5c1e'); return g; };
+  function wait(ms) { return new Promise(r => { if (skip) return r(); const id = setTimeout(r, ms); waiters.push(() => { clearTimeout(id); r(); }); }); }
+  function setup() {
+    cv = $('#mcv'); const dpr = Math.min(2, devicePixelRatio || 1);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    x = cv.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cx = W / 2; cy = H * .38; R = W * .33; br = R * .15; trayY = H * .8;
+    if (balls.R !== R) {
+      balls = Array.from({ length: 24 }, (_, i) => { const a = Math.PI * (.15 + Math.random() * .7), d = Math.random() * (R - br * 1.6); const n = 1 + rint(75); return { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d, vx: 0, vy: 0, c: JEW[li(n)], n }; });
+      balls.R = R;
+    }
+  }
+  function phys(dt) {
+    phase += omega * dt; omega += (target - omega) * Math.min(1, dt * 2.5);
+    const g = R * 6;
+    for (const b of balls) {
+      b.vy += g * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.vx *= .996; b.vy *= .996;
+      const dx = b.x - cx, dy = b.y - cy, d = Math.hypot(dx, dy) || 1, lim = R - br - 2;
+      if (d > lim) {
+        const nx = dx / d, ny = dy / d; b.x = cx + nx * lim; b.y = cy + ny * lim;
+        const vn = b.vx * nx + b.vy * ny; if (vn > 0) { b.vx -= 1.55 * vn * nx; b.vy -= 1.55 * vn * ny; }
+        const tx = -ny, ty = nx, vt = b.vx * tx + b.vy * ty, dv = (omega * R - vt) * .22; b.vx += dv * tx; b.vy += dv * ty;
+      }
+    }
+    for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {
+      const a = balls[i], c = balls[j], dx = c.x - a.x, dy = c.y - a.y, d = Math.hypot(dx, dy), m = br * 2;
+      if (d < m && d > .01) {
+        const nx = dx / d, ny = dy / d, o = (m - d) / 2; a.x -= nx * o; a.y -= ny * o; c.x += nx * o; c.y += ny * o;
+        const rv = (c.vx - a.vx) * nx + (c.vy - a.vy) * ny; if (rv < 0) { const k = rv * .92; a.vx += k * nx; a.vy += k * ny; c.vx -= k * nx; c.vy -= k * ny; }
+      }
+    }
+  }
+  function ball(px, py, r, c, n) {
+    const g = x.createRadialGradient(px - r * .38, py - r * .42, r * .05, px, py, r);
+    g.addColorStop(0, '#ffffff'); g.addColorStop(.2, c); g.addColorStop(1, dark(c));
+    x.fillStyle = g; x.beginPath(); x.arc(px, py, r, 0, 7); x.fill();
+    x.fillStyle = '#f7f0dc'; x.beginPath(); x.arc(px, py, r * .6, 0, 7); x.fill();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (r > 26) { x.fillStyle = c; x.font = `800 ${r * .2}px Cinzel`; x.fillText(LET[li(n)], px, py - r * .3); }
+    x.fillStyle = '#1c1712'; x.font = `800 ${r * (r > 26 ? .46 : .52)}px 'Playfair Display'`; x.fillText(n, px, py + (r > 26 ? r * .1 : r * .03));
+  }
+  function wires(front) {
+    const N = 10;
+    for (let k = 0; k < N; k++) {
+      const f = phase + k * Math.PI / N, ry = Math.max(.6, Math.abs(Math.cos(f)) * R), flip = Math.cos(f) < 0 ? Math.PI : 0;
+      for (let hh = 0; hh < 2; hh++) {
+        const z = (hh === 0 ? 1 : -1) * Math.sin(f);
+        if ((z > 0) !== front) continue;
+        x.strokeStyle = front ? 'rgba(248,228,170,.9)' : 'rgba(214,178,94,.26)'; x.lineWidth = front ? 1.7 : 1.1;
+        x.beginPath(); x.ellipse(cx, cy, R, ry, 0, hh * Math.PI + flip, (hh + 1) * Math.PI + flip); x.stroke();
+      }
+    }
+  }
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    let g = x.createRadialGradient(cx, cy, R * .2, cx, cy, Math.min(R * 1.4, W / 2)); g.addColorStop(0, 'rgba(243,220,154,.2)'); g.addColorStop(1, 'rgba(243,220,154,0)');
+    x.fillStyle = g; x.fillRect(0, 0, W, H);
+    const baseY = H * .92;
+    // pés e base
+    x.lineCap = 'round'; x.lineWidth = Math.max(5, R * .045); x.strokeStyle = brass(0, cy, 0, baseY);
+    x.beginPath(); x.moveTo(cx - R - 8, cy); x.lineTo(cx - R * .78, baseY); x.moveTo(cx + R + 8, cy); x.lineTo(cx + R * .78, baseY); x.stroke();
+    x.fillStyle = brass(0, baseY - 8, 0, baseY + 14); x.beginPath(); if (x.roundRect) x.roundRect(cx - R * 1.3, baseY - 8, R * 2.6, 18, 9); else x.rect(cx - R * 1.3, baseY - 8, R * 2.6, 18); x.fill();
+    // calha
+    const cw = br * 2.7; x.fillStyle = brass(cx - cw / 2, 0, cx + cw / 2, 0); x.fillRect(cx - cw / 2, cy + R - 6, cw, trayY - (cy + R) - 4);
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(cx - cw / 2 + 4, cy + R - 6, cw - 8, trayY - (cy + R) - 4);
+    // bandeja
+    x.fillStyle = '#0b261a'; x.strokeStyle = brass(cx - R * .6, 0, cx + R * .6, 0); x.lineWidth = 4;
+    x.beginPath(); x.ellipse(cx, trayY + R * .1, R * .62, R * .16, 0, 0, 7); x.fill(); x.stroke();
+    wires(false);
+    for (const b of balls) ball(b.x, b.y, br, b.c, b.n);
+    wires(true);
+    x.lineWidth = Math.max(3, R * .03); x.strokeStyle = brass(cx - R, cy - R, cx + R, cy + R);
+    x.beginPath(); x.arc(cx, cy, R, 0, 7); x.stroke();
+    // eixos e manivela
+    x.fillStyle = brass(0, cy - 10, 0, cy + 10);
+    for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * (R + 8), cy, Math.max(6, R * .06), 0, 7); x.fill(); }
+    const ax = cx + R + 8, hx = ax + Math.cos(phase) * R * .34, hy = cy + Math.sin(phase) * R * .34;
+    x.lineWidth = Math.max(4, R * .035); x.strokeStyle = brass(ax, cy, hx, hy); x.beginPath(); x.moveTo(ax, cy); x.lineTo(hx, hy); x.stroke();
+    x.fillStyle = '#b3122e'; x.beginPath(); x.arc(hx, hy, Math.max(7, R * .07), 0, 7); x.fill();
+    if (out) ball(cx, out.y, out.r, out.c, out.n);
+  }
+  const bounce = t => { const n = 7.5625, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984375; };
+  function loop(t) {
+    const dt = Math.min(.033, (t - last) / 1000 || .016); last = t;
+    phys(dt / 2); phys(dt / 2);
+    if (out) { out.t += dt; const k = Math.min(1, out.t / .8), y0 = cy + R - br, y1 = trayY - R * .26; out.y = y0 + (y1 - y0) * bounce(k); out.r = br + (R * .42 - br) * Math.min(1, k * 1.3); }
+    draw(); raf = requestAnimationFrame(loop);
+  }
+  function open() { skip = false; $('#mach').hidden = false; setup(); last = performance.now(); cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+  function close() { cancelAnimationFrame(raf); $('#mach').hidden = true; out = null; target = 0; omega = 0; waiters = []; }
+  $('#mach').addEventListener('click', () => { skip = true; waiters.splice(0).forEach(f => f()); });
+  async function spin(ms) { open(); $('#mcap').textContent = 'Girando o globo…'; target = 10; await wait(ms); target = 1.2; await wait(380); }
+  async function drop(n) { target = .5; out = { y: cy + R - br, r: br, n, c: JEW[li(n)], t: 0 }; await wait(650); $('#mcap').textContent = `${LET[li(n)]} ${n}`; chime([1318]); await wait(1100); }
+  return { spin, drop, close, async play(n, ms) { await spin(ms); await drop(n); close(); } };
+})();
+const useMachine = () => !reduce && !document.hidden;
+let machQ = Promise.resolve();
+function arrive(n) {
+  return (machQ = machQ.then(async () => {
+    if (useMachine()) { try { await M.play(n, 1300); } catch { M.close(); } }
+    reveal(n); await sleep(1100);
+  }));
 }
 let tt;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); }
@@ -956,7 +1115,15 @@ function resolve(s) {
     const w = standingsOf(s).filter(p => p.left === 0);
     if (!w.length) break;
     const prize = prizeOf(s);
-    s.history.push({ round: s.round, mode: s.mode, names: w.map(p => p.name), ids: w.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: Math.round(prize / w.length * 100) / 100 });
+    let win = w, tie = null;
+    if (w.length > 1) {
+      /* Desempate: cada empatado recebe uma bola diferente de 1 a 75; o maior número leva o prêmio inteiro. */
+      const pool = []; for (let n = 1; n <= 75; n++) pool.push(n);
+      tie = w.map(p => ({ id: p.id, name: p.name, n: pool.splice(rint(pool.length), 1)[0] }));
+      const top = tie.reduce((a, b) => (b.n > a.n ? b : a));
+      win = w.filter(p => p.id === top.id);
+    }
+    s.history.push({ round: s.round, mode: s.mode, names: win.map(p => p.name), ids: win.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: prize, tie });
     const i = STAGES.indexOf(s.mode);
     if (i >= STAGES.length - 1) s.done = true; else s.mode = STAGES[i + 1];
   }
@@ -971,24 +1138,33 @@ function onState() {
   const fresh = app.loaded && app.histCount != null && hist.length > app.histCount ? hist.slice(app.histCount) : [];
   app.histCount = hist.length;
   render();
-  if (grew && (live() || app.globe)) reveal(d[d.length - 1]);
-  if (fresh.length) setTimeout(() => showPrize(fresh), grew ? 1100 : 0);
   app.loaded = true;
+  const after = () => { if (fresh.length) showPrize(fresh); };
+  if (grew && (live() || app.globe)) {
+    const n = d[d.length - 1];
+    if (app.drawing) app.afterDraw = after;      // anfitrião: a própria máquina mostra a bola
+    else arrive(n).then(after);
+  } else after();
 }
 
 async function draw() {
   if (app.drawing || !S || S.drawn.length >= 75 || (live() && S.done)) return;
   unlockVoice();
-  app.drawing = true; render();
-  const b = $('#big'); b.classList.remove('idle', 'pop'); b.classList.add('spin');
-  const iv = setInterval(() => setBig(1 + rint(75)), 70);
-  await sleep(reduce ? 250 : 1300);
-  clearInterval(iv); b.classList.remove('spin');
+  app.drawing = true; app.afterDraw = null; render();
   const rest = []; for (let n = 1; n <= 75; n++) if (!S.drawn.includes(n)) rest.push(n);
   const pick = rest[rint(rest.length)];
-  app.drawing = false;
+  const anim = useMachine();
+  if (anim) await M.spin(1900);
   await commit(s => { if (s.drawn.includes(pick) || s.done) return null; s.drawn.push(pick); return live() ? resolve(s) : s; });
-  render();
+  const ok = S.drawn[S.drawn.length - 1] === pick;
+  if (anim && ok) await M.drop(pick);
+  M.close();
+  app.drawing = false; render();
+  if (ok) {
+    reveal(pick);
+    const f = app.afterDraw; app.afterDraw = null;
+    if (f) { await sleep(1100); f(); }
+  }
 }
 async function newRound() {
   const ok = await ask('Novo jogo', 'As bolas voltam para o globo e o jogo recomeça valendo Linha. Os prêmios já ganhos continuam registrados.', 'Começar',
@@ -1013,7 +1189,7 @@ document.addEventListener('click', async e => {
   if (t.id === 'hostB') { hostFlow(); return; }
   if (t.id === 'voiceTest') { speak([{ t: 'I… vinte e cinco!', rate: .88, pitch: 1.08 }, 'Dia de Natal!'], true); return; }
   if (t.id === 'copyB') { try { await navigator.clipboard.writeText(gameURL()); toast('Link copiado!'); } catch { toast('Copie o link mostrado acima.'); } return; }
-  if (t.id === 'winX') { $('#win').hidden = true; return; }
+  if (t.id === 'winX') { prizeRun++; $('#win').hidden = true; return; }
   if (t.classList.contains('cell') && t.dataset.n) { tapCell(t, +t.dataset.n); return; }
   if (t.id === 'drawB') { draw(); return; }
   if (t.id === 'undoB') {
