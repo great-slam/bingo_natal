@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bingo de Natal</title>
 <meta name="theme-color" content="#06140e">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://great-slam.github.io/bingo_natal/">
+<meta property="og:title" content="Bingo de Natal em família">
+<meta property="og:description" content="Noite de 24 de dezembro. Abra no celular, toque no seu nome e boa sorte!">
+<meta property="og:image" content="https://great-slam.github.io/bingo_natal/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://great-slam.github.io/bingo_natal/preview.jpg">
 <meta name="description" content="Bingo de Natal multijogador para a família jogar ao vivo, cada pessoa no próprio celular. Cada jogador escolhe o nome, recebe uma cartela de 75 números (B-I-N-G-O) que marca sozinha e acompanha o ranking de todos; o anfitrião sorteia as bolas num painel próprio. Visual de luxo natalino em verde-esmeralda, dourado e rubi, com bolas brilhantes, confete e narração dos números.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -837,7 +848,7 @@ let qrDone = '';
 function renderInvite() {
   const url = gameURL();
   $('#urlT').textContent = url;
-  $('#waB').href = 'https://wa.me/?text=' + encodeURIComponent('🎄 Bingo de Natal da família! Abra no celular e toque no seu nome: ' + url);
+  $('#waB').href = 'https://wa.me/?text=' + encodeURIComponent('🎄 Bingo de Natal em família! Abra no celular, toque no seu nome e boa sorte: ' + url);
   if (qrDone === url || !window.qrcode) return;
   try { const q = qrcode(0, 'M'); q.addData(url); q.make(); $('#qr').innerHTML = `<img alt="QR code do jogo" src="${q.createDataURL(8, 0)}">`; qrDone = url; } catch {}
 }
