@@ -297,6 +297,7 @@ input[type=text]::placeholder{color:#7f9286}
   .linkb{background:none;border:0;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;font-size:14px}
   </style>
   <div id="game" hidden>
+    <div id="pixCard" class="pixcard" hidden></div>
     <div class="cardwrap">
       <div class="cardhead"><strong id="cardName"></strong><span id="cardRound"></span></div>
       <div class="grid" id="letters"></div>
@@ -346,8 +347,24 @@ input[type=text]::placeholder{color:#7f9286}
 .lbl.win{padding:5px 10px;border-radius:999px;background:var(--gg);color:#2a1d05}
 @keyframes glow2{to{text-shadow:0 0 12px rgba(255,120,140,.8)}}
 .hist{display:grid;gap:6px}
-.hist div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(214,178,94,.08);border:1px solid var(--line);font-size:14.5px}
-.hist b{color:var(--gold2);text-align:right}
+.pz{display:block!important;padding:12px 14px!important}
+.pzh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.pzh b{font-size:16.5px;color:var(--gold2)}.pzh span{font:800 18px 'Playfair Display',serif;color:var(--gold2)}
+.pz p{margin:3px 0 0;font-size:14.5px;color:var(--ivory)}
+.pz .meta{font-size:13px;color:var(--muted)}
+.pzpix{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(6,20,14,.6);border:1px dashed var(--line)}
+.pzpix code{display:block;font:800 17px/1.3 Manrope;color:#fff;word-break:break-all;margin:4px 0 10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.06);-webkit-user-select:all;user-select:all;cursor:copy}
+.pz .row3{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pz .row3 .btn{min-height:44px;padding:0 16px;font-size:14.5px}
+.paid{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(15,122,74,.35);color:#9fe3bf;font-weight:800;font-size:13px}
+.topay{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(214,178,94,.16);color:var(--gold2);font-weight:800;font-size:13px}
+.pixcard{margin-bottom:14px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.22),rgba(214,178,94,.06));box-shadow:0 0 30px rgba(243,220,154,.18)}
+.pixcard h3{margin:0 0 4px;font:800 20px/1.2 Cinzel,serif;color:var(--gold2)}
+.pixcard p{margin:0 0 10px;color:var(--ivory)}
+.pixcard .item{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.pixcard .item b{font-size:16px}
+.hist>div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(214,178,94,.08);border:1px solid var(--line);font-size:14.5px}
+.hist>div>b{color:var(--gold2);text-align:right}
 .hist .tot{background:linear-gradient(180deg,rgba(243,220,154,.2),rgba(214,178,94,.06));border-color:var(--gold)}
 .hist h3{margin:10px 0 2px;font:700 15px Manrope;color:var(--muted)}
 </style>
@@ -406,7 +423,11 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       </div>
     </div>
 
-    <div id="histBlockC" hidden><h2>Prêmios da noite</h2><div class="hist" id="histC"></div></div>
+    <div id="histBlockC" hidden><h2>Prêmios da noite</h2>
+      <p class="note" style="margin-top:-4px">Cada vencedor informa a chave PIX pelo próprio celular; ela aparece só aqui, para você. Confirme com a pessoa antes de pagar.</p>
+      <div class="hist" id="histC"></div>
+      <div class="ctl"><button class="btn ghost" id="copyRep">Copiar resumo</button><button class="btn danger" id="pixWipe">Apagar chaves PIX</button></div>
+    </div>
 
     <h2>Ajustes</h2>
     <div class="panel">
@@ -438,6 +459,7 @@ dialog h3{margin:0 0 8px;font:700 22px/1.2 Cinzel,serif;color:var(--gold2)}
 dialog p{margin:0 0 14px;color:var(--muted)}
 dialog menu button[value=cancel]{order:-1}
 dialog menu{display:flex;gap:8px;justify-content:flex-end;margin:18px 0 0;padding:0}
+dialog input[type=text]{width:100%}
 dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#08201a;padding:0 12px}
 .mini{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:10px}
 .mini b{height:30px;border-radius:8px;display:grid;place-items:center;font:700 15px Cinzel;color:#fff;background:var(--c)}
@@ -451,6 +473,9 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
 #win h3{margin:0;font:800 clamp(40px,14vw,92px)/1.05 Cinzel,serif;letter-spacing:.06em;animation:pop .8s cubic-bezier(.2,1.4,.4,1)}
 #win .who{margin:16px 0 6px;font:700 clamp(24px,7vw,34px)/1.2 'Playfair Display',serif}
 #win .sub{margin:0 0 24px;color:var(--gold2)}
+.wmode{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 6px;font:italic 700 clamp(24px,7.5vw,34px)/1.1 'Playfair Display',serif;color:var(--gold2);animation:pop .7s cubic-bezier(.2,1.4,.4,1)}
+.wmode:empty{display:none}
+.pi.wpi{width:40px;gap:2.5px;margin:0}.pi.wpi u{border-radius:2px}.pi.wpi u.on{background:var(--gold2)}
 .tiebox{display:grid;gap:10px;margin:4px auto 22px;max-width:340px}
 .tr{display:grid;grid-template-columns:minmax(0,1fr) 60px;align-items:center;gap:12px;padding:8px 10px 8px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(12,45,32,.75);text-align:left;transition:border-color .3s,background .3s,opacity .3s}
 .tr>span{font:700 18px/1.2 Manrope;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -466,6 +491,19 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
 <dialog id="dlg"><form method="dialog">
   <h3 id="dlgT"></h3><p id="dlgB"></p><div id="dlgX"></div>
   <menu><button class="btn" value="ok" id="dlgOk">Confirmar</button><button class="btn ghost" value="cancel" formnovalidate>Cancelar</button></menu>
+</form></dialog>
+<dialog id="pixDlg"><form id="pixF">
+  <h3>Receber o prêmio</h3>
+  <p id="pixInfo"></p>
+  <label class="muted" for="pixT" style="font-size:14px">Tipo de chave PIX</label>
+  <select id="pixT" style="margin:6px 0 12px"><option value="cpf">CPF</option><option value="celular">Celular</option><option value="email">E-mail</option><option value="aleatoria">Chave aleatória</option><option value="cnpj">CNPJ</option></select>
+  <label class="muted" for="pixK" style="font-size:14px">Chave PIX</label>
+  <input type="text" id="pixK" autocomplete="off" maxlength="120" style="margin:6px 0 12px" required>
+  <label class="muted" for="pixN" style="font-size:14px">Nome do titular da conta</label>
+  <input type="text" id="pixN" autocomplete="name" maxlength="80" style="margin:6px 0 8px">
+  <p id="pixErr" role="alert" style="margin:0 0 8px;color:#ff9aab;font-weight:700;font-size:14.5px"></p>
+  <p class="note" style="margin:0">Sua chave vai só para o anfitrião. Ela não aparece para os outros jogadores.</p>
+  <menu><button class="btn" type="submit" id="pixGo">Enviar ao anfitrião</button><button class="btn ghost" type="button" id="pixCancel">Cancelar</button></menu>
 </form></dialog>
 <dialog id="peek"><form method="dialog">
   <h3 id="pkName"></h3><p id="pkStat" style="margin:0"></p>
@@ -485,12 +523,13 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
   <p class="mskip">Toque para pular</p>
 </div></div>
 <div id="win" hidden><div class="box">
+  <p class="wmode" id="winMode"></p>
   <h3 class="gold" id="winH">BINGO!</h3>
   <p class="who" id="winWho"></p>
   <p class="sub" id="winSub"></p>
   <p class="sub" id="winNext" style="color:var(--ivory);margin-top:-14px"></p>
   <div class="tiebox" id="tieBox" hidden></div>
-  <button class="btn" id="winX">Fechar</button>
+  <div class="ctl" style="justify-content:center"><button class="btn" id="winPix" hidden>Informar minha chave PIX</button><button class="btn" id="winNextB" hidden>Próximo prêmio</button><button class="btn ghost" id="winX">Fechar</button></div>
 </div></div>
 <canvas id="fx" hidden></canvas>
 <div id="toast" role="status"></div>
@@ -681,7 +720,8 @@ function renderPlayer() {
   $('#newLocal').hidden = app.conn !== 'local';
   $('#rankBlockP').hidden = !isLive || !S.players.length;
   if (isLive) $('#rankP').innerHTML = rankHTML();
-  renderHist('#histP', '#histBlockP');
+  renderHist('#histP', '#histBlockP', false);
+  renderPixCard();
   renderBoard();
 }
 
@@ -754,23 +794,81 @@ function rankHTML() {
   </button>`).join('');
 }
 
-function renderHist(sel, block) {
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  try { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;opacity:0;top:0'; document.body.appendChild(a); a.select(); a.setSelectionRange(0, t.length); const ok = document.execCommand('copy'); a.remove(); return ok; } catch { return false; }
+}
+const puid = x => x.uid || `${x.round}-${x.mode}`;
+const hhmm = t => t ? new Date(t).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+const eachOf = x => x.each ?? (x.prize ?? prizeOf(S)) / x.names.length;
+const PIXT = { cpf: 'CPF', celular: 'Celular', email: 'E-mail', aleatoria: 'Chave aleatória', cnpj: 'CNPJ' };
+function renderHist(sel, block, host) {
   const h = (live() && S?.history) || [];
   $(block).hidden = !h.length;
   if (!h.length) return;
   const many = h.some(x => x.round !== h[0].round);
   let html = h.map(x => {
-    const each = x.each ?? (x.prize ?? prizeOf(S)) / x.names.length;
-    return `<div><span>${many ? `Jogo ${x.round} · ` : ''}${esc(MODES[x.mode]?.name || x.mode)}${x.tie ? ' <small class="muted">(desempate)</small>' : ''}</span><b>${esc(x.names.join(', '))} · ${money(each)}${x.names.length > 1 ? ' cada' : ''}</b></div>`;
+    const pix = host ? app.pix?.[puid(x)] : null;
+    const meta = [x.ball ? `bola ${x.balls}ª · ${LET[li(x.ball)]} ${x.ball}` : '', hhmm(x.at), x.tie ? 'desempate' : ''].filter(Boolean).join(' · ');
+    return `<div class="pz">
+      <div class="pzh"><b>${many ? `Jogo ${x.round} · ` : ''}${esc(MODES[x.mode]?.name || x.mode)}</b><span>${money(eachOf(x))}</span></div>
+      <p>${esc(x.names.join(', '))}</p>
+      <p class="meta">${esc(meta)}</p>
+      ${x.paid ? `<span class="paid">Pago${x.paid > 1 ? ' às ' + hhmm(x.paid) : ''}</span>` : `<span class="topay">A pagar</span>`}
+      ${host ? (pix ? `<div class="pzpix"><span class="muted" style="font-size:13px">PIX · ${esc(PIXT[pix.tipo] || pix.tipo)}${pix.titular ? ' · titular: ' + esc(pix.titular) : ''}</span><code data-copypix="${esc(puid(x))}" title="Toque para copiar">${esc(pix.chave)}</code>
+          <div class="row3" style="margin-top:0"><button class="btn" data-copypix="${esc(puid(x))}">Copiar chave PIX</button><button class="btn ghost" data-repix="${esc(puid(x))}">Pedir de novo</button></div></div>`
+        : `<p class="meta" style="margin-top:8px">${app.pix ? 'Aguardando a chave PIX do vencedor' : 'Carregando chaves PIX…'}</p>`)
+        + `<div class="row3"><button class="btn ${x.paid ? 'ghost' : ''}" data-paid="${esc(puid(x))}">${x.paid ? 'Desmarcar pagamento' : 'Marcar como pago'}</button></div>` : ''}
+    </div>`;
   }).join('');
-  if (S.done || many) {
-    const tot = {};
-    h.forEach(x => { const each = x.each ?? (x.prize ?? prizeOf(S)) / x.names.length; x.names.forEach(n => { tot[n] = (tot[n] || 0) + each; }); });
-    html += '<h3>Total por pessoa</h3>' + Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div class="tot"><span>${esc(n)}</span><b>${money(v)}</b></div>`).join('');
-  }
+  const tot = {};
+  h.forEach(x => x.names.forEach(n => { tot[n] = (tot[n] || 0) + eachOf(x); }));
+  const paidSum = h.filter(x => x.paid).reduce((a, x) => a + eachOf(x) * x.names.length, 0), allSum = h.reduce((a, x) => a + eachOf(x) * x.names.length, 0);
+  html += `<h3>Total por pessoa</h3>` + Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([n, v]) => `<div class="tot"><span>${esc(n)}</span><b>${money(v)}</b></div>`).join('');
+  html += `<p class="meta" style="margin:6px 2px 0">Pago: ${money(paidSum)} de ${money(allSum)}</p>`;
   $(sel).innerHTML = html;
 }
-
+/* ---------- PIX dos vencedores ---------- */
+let pixAt = 0, pixBusy = false;
+async function loadPix(force) {
+  if (!app.canCall || !live() || pixBusy || (!force && Date.now() - pixAt < 8000)) return;
+  pixBusy = true;
+  try {
+    const rows = await rpc('bingo_natal_pix_lista', { p_pin: app.pin });
+    const m = {}; (rows || []).forEach(r => { m[r.premio_uid] = r; });
+    const changed = JSON.stringify(m) !== JSON.stringify(app.pix || {});
+    app.pix = m; pixAt = Date.now();
+    if (changed) renderHist('#histC', '#histBlockC', true);
+  } catch {} finally { pixBusy = false; }
+}
+const pixSent = uid => LS.get('bingo-pixok:' + uid, false);
+function myPrizes() { const m = me(); return live() && m ? (S.history || []).filter(x => (x.ids || []).includes(m.id)) : []; }
+function renderPixCard() {
+  const box = $('#pixCard'), mine = myPrizes();
+  box.hidden = !mine.length;
+  if (!mine.length) return;
+  const total = mine.reduce((a, x) => a + eachOf(x), 0);
+  box.innerHTML = `<h3>Parabéns! Você ganhou ${money(total)}</h3><p>Informe sua chave PIX para o anfitrião enviar o prêmio.</p>` + mine.map(x => `<div class="item"><b>${esc(MODES[x.mode].name)} · ${money(eachOf(x))}</b>${
+    x.paid ? '<span class="paid">Prêmio pago</span>' : pixSent(puid(x)) ? '<span class="topay">Chave enviada · aguardando pagamento</span>' : `<button class="btn" data-sendpix="${esc(puid(x))}">Informar chave PIX</button>`}</div>`).join('');
+}
+const PIXHINT = { cpf: ['000.000.000-00', 'numeric'], celular: ['(85) 90000-0000', 'tel'], email: ['nome@exemplo.com', 'email'], aleatoria: ['Cole a chave aleatória', 'text'], cnpj: ['00.000.000/0000-00', 'numeric'] };
+function pixType() { const [ph, im] = PIXHINT[$('#pixT').value]; $('#pixK').placeholder = ph; $('#pixK').inputMode = im; }
+let pixFor = null;
+function openPix(uid) {
+  const x = (S.history || []).find(e => puid(e) === uid); if (!x) return;
+  pixFor = uid;
+  $('#pixInfo').textContent = `${MODES[x.mode].name} · ${money(eachOf(x))}`;
+  $('#pixK').value = ''; $('#pixErr').textContent = ''; $('#pixN').value = me()?.name || ''; pixType();
+  $('#pixDlg').showModal();
+}
+function pixValid(t, k) {
+  const d = k.replace(/\D/g, '');
+  if (t === 'cpf') return d.length === 11;
+  if (t === 'cnpj') return d.length === 14;
+  if (t === 'celular') return d.length >= 10 && d.length <= 13;
+  if (t === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(k);
+  return k.replace(/[^0-9a-f]/gi, '').length >= 32;
+}
 function renderBoard() {
   const ds = drawnSet();
   const show = live() || app.globe;
@@ -800,7 +898,7 @@ function renderCaller() {
   if (live()) $('#rankC').innerHTML = rankHTML();
   $('#playersBlock').hidden = !live();
   $('#plist').innerHTML = S.players.map(p => `<span>${esc(p.name)}<button data-del="${esc(p.id)}" aria-label="Remover ${esc(p.name)}">×</button></span>`).join('');
-  renderHist('#histC', '#histBlockC');
+  renderHist('#histC', '#histBlockC', true); loadPix();
   const ti = $('#titleI'); if (document.activeElement !== ti) ti.value = S.title || '';
   const pi = $('#prizeI'); if (document.activeElement !== pi) pi.value = String(prizeOf(S)).replace('.', ',');
 }
@@ -910,50 +1008,59 @@ function confetti() {
   };
   requestAnimationFrame(f);
 }
-let prizeRun = 0;
-async function showPrize(entries) {
-  const run = ++prizeRun;
-  const tb = $('#tieBox'); tb.hidden = true; tb.innerHTML = '';
-  for (const tieE of entries.filter(e => e.tie && e.tie.length > 1)) {
-    $('#winH').textContent = `Empate · ${MODES[tieE.mode].name}`;
-    const nm = tieE.tie.map(t => t.name);
-    $('#winWho').textContent = `${nm.slice(0, -1).join(', ')} e ${nm[nm.length - 1]} completaram ${MODES[tieE.mode].name} na mesma bola`;
-    $('#winSub').textContent = 'Bola de desempate: o maior número leva';
-    $('#winNext').textContent = '';
-    tb.innerHTML = tieE.tie.map((t, i) => `<div class="tr" id="tr${i}"><span>${esc(t.name)}</span><div class="slot">?</div></div>`).join('');
-    tb.hidden = false; $('#win').hidden = false;
-    chime([660, 880]);
-    speak([{ t: 'Empate!', rate: .9, pitch: 1.1 }, 'Bola de desempate. O maior número leva.']);
-    await sleep(reduce ? 300 : 2200);
-    for (let i = 0; i < tieE.tie.length; i++) {
-      if (run !== prizeRun) return;
-      const t = tieE.tie[i];
-      $(`#tr${i} .slot`).outerHTML = ballHTML(t.n);
-      chime([988]); haptic();
-      speak(`${t.name}: ${t.n}`);
-      await sleep(reduce ? 300 : 1700);
-    }
+let prizeRun = 0, nextResolve = null;
+function waitNext(ms) { return new Promise(r => { const id = setTimeout(() => { nextResolve = null; r(); }, ms); nextResolve = () => { clearTimeout(id); nextResolve = null; r(); }; }); }
+function restartAnim(el) { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+async function tieSeq(tieE, run) {
+  const tb = $('#tieBox');
+  $('#winMode').innerHTML = `${patIcon(tieE.mode).replace('class="pi"', 'class="pi wpi"')}<span>${esc(MODES[tieE.mode].name)}</span>`;
+  $('#winH').textContent = 'Empate!'; restartAnim($('#winH'));
+  const nm = tieE.tie.map(t => t.name);
+  $('#winWho').textContent = `${nm.slice(0, -1).join(', ')} e ${nm[nm.length - 1]} completaram na mesma bola`;
+  $('#winSub').textContent = 'Bola de desempate: o maior número leva';
+  $('#winNext').textContent = ''; $('#winPix').hidden = true; $('#winNextB').hidden = true;
+  tb.innerHTML = tieE.tie.map((t, i) => `<div class="tr" id="tr${i}"><span>${esc(t.name)}</span><div class="slot">?</div></div>`).join('');
+  tb.hidden = false; $('#win').hidden = false;
+  chime([660, 880]);
+  speak([{ t: `Empate na ${MODES[tieE.mode].name}!`, rate: .9, pitch: 1.1 }, 'Bola de desempate. O maior número leva.']);
+  await sleep(reduce ? 300 : 2400);
+  for (let i = 0; i < tieE.tie.length; i++) {
     if (run !== prizeRun) return;
-    const topId = tieE.ids[0];
-    tieE.tie.forEach((t, i) => $(`#tr${i}`).classList.add(t.id === topId ? 'top' : 'out'));
-    speak(`${tieE.names[0]} leva ${MODES[tieE.mode].name}!`);
-    await sleep(reduce ? 300 : 2200);
-    if (run !== prizeRun) return;
+    const t = tieE.tie[i];
+    $(`#tr${i} .slot`).outerHTML = ballHTML(t.n);
+    chime([988]); haptic(); speak(`${t.name}: ${t.n}`);
+    await sleep(reduce ? 300 : 1700);
   }
-  const myId = me()?.id;
-  const mine = entries.filter(e => (e.ids || []).includes(myId));
-  const all = [...new Set(entries.flatMap(e => e.names))];
-  $('#winH').textContent = 'BINGO!';
-  $('#winWho').textContent = mine.length ? `Você ganhou ${money(mine.reduce((a, e) => a + (e.each ?? e.prize / e.names.length), 0))}!` : all.join(' · ');
-  $('#winSub').textContent = entries.map(e => `${MODES[e.mode].name} · ${money(e.each ?? e.prize)}${e.names.length > 1 ? ' cada' : ''}${e.tie ? ' · no desempate' : ''}`).join('  +  ');
-  $('#winNext').textContent = S.done ? 'Fim do bingo! Veja os prêmios da noite.' : `Agora valendo: ${MODES[S.mode].name}`;
-  $('#win').hidden = false;
-  chime([784, 988, 1175, 1568]);
-  speak([{ t: 'Bingo!', rate: .9, pitch: 1.1 }, entries.map(e => `${MODES[e.mode].name}, para ${e.names.join(' e ')}.`).join(' '), S.done ? 'Fim de jogo. Parabéns!' : `Agora, valendo ${MODES[S.mode].name}!`]);
-  confetti();
+  if (run !== prizeRun) return;
+  tieE.tie.forEach((t, i) => $(`#tr${i}`).classList.add(t.id === tieE.ids[0] ? 'top' : 'out'));
+  await sleep(reduce ? 200 : 1600);
+}
+/* Cada prêmio ganho na mesma bola é comemorado na sua própria tela, um de cada vez. */
+async function showPrize(entries) {
+  const run = ++prizeRun, myId = me()?.id;
+  for (let i = 0; i < entries.length; i++) {
+    if (run !== prizeRun) return;
+    const e = entries[i], last = i === entries.length - 1, mine = (e.ids || []).includes(myId);
+    $('#tieBox').hidden = true;
+    if (e.tie && e.tie.length > 1) { await tieSeq(e, run); if (run !== prizeRun) return; }
+    $('#winMode').innerHTML = `${patIcon(e.mode).replace('class="pi"', 'class="pi wpi"')}<span>${esc(MODES[e.mode].name)}</span>`;
+    $('#winH').textContent = 'BINGO!'; restartAnim($('#winH')); restartAnim($('#winMode'));
+    $('#winWho').textContent = mine ? `Você ganhou ${money(eachOf(e))}!` : e.names.join(' · ');
+    $('#winSub').textContent = [mine ? '' : money(eachOf(e)), e.tie ? 'no desempate' : '', entries.length > 1 ? `prêmio ${i + 1} de ${entries.length} nesta bola` : ''].filter(Boolean).join(' · ');
+    $('#winNext').textContent = last ? (S.done ? 'Fim do bingo! Veja os prêmios da noite.' : `Agora valendo: ${MODES[S.mode].name}`) : `E tem mais: ${MODES[entries[i + 1].mode].name}!`;
+    const pend = last ? entries.find(x => (x.ids || []).includes(myId) && !pixSent(puid(x))) : null;
+    $('#winPix').hidden = !pend; $('#winPix').dataset.uid = pend ? puid(pend) : '';
+    $('#winNextB').hidden = last;
+    $('#win').hidden = false;
+    chime([784, 988, 1175, 1568]); haptic();
+    speak([{ t: 'Bingo!', rate: .9, pitch: 1.1 }, `${MODES[e.mode].name}, para ${e.names.join(' e ')}!`,
+      last ? (S.done ? 'Fim de jogo. Parabéns!' : `Agora, valendo ${MODES[S.mode].name}!`) : 'E tem mais!']);
+    confetti();
+    if (!last) await waitNext(reduce ? 2500 : 7000);
+  }
 }
 function showWin(list) {
-  $('#tieBox').hidden = true;
+  $('#tieBox').hidden = true; $('#winPix').hidden = true; $('#winNextB').hidden = true; $('#winMode').innerHTML = '';
   const mine = list.some(p => p.id === me()?.id);
   $('#winH').textContent = 'BINGO!';
   $('#winWho').textContent = mine ? (list.length > 1 ? `Você e ${list.filter(p => p.id !== me().id).map(p => p.name).join(', ')}!` : 'Você ganhou!') : list.map(p => p.name).join(' · ');
@@ -1123,7 +1230,7 @@ function resolve(s) {
       const top = tie.reduce((a, b) => (b.n > a.n ? b : a));
       win = w.filter(p => p.id === top.id);
     }
-    s.history.push({ round: s.round, mode: s.mode, names: win.map(p => p.name), ids: win.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: prize, tie });
+    s.history.push({ uid: rid(), at: Date.now(), round: s.round, mode: s.mode, names: win.map(p => p.name), ids: win.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: prize, tie });
     const i = STAGES.indexOf(s.mode);
     if (i >= STAGES.length - 1) s.done = true; else s.mode = STAGES[i + 1];
   }
@@ -1176,7 +1283,7 @@ async function newRound() {
 
 /* ---------- events ---------- */
 document.addEventListener('click', async e => {
-  const t = e.target.closest('button, [data-pid]');
+  const t = e.target.closest('button, [data-pid], [data-copypix]');
   if (!t) return;
   if (t.id === 'tabP' || t.id === 'tabC') { app.tab = t.id === 'tabC' ? 'caller' : 'player'; app.tabSet = true; render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   if (t.dataset.pid && t.closest('#joinBody')) { app.pid = t.dataset.pid; LS.set('bingo-pid', app.pid); app.cardKey = ''; render(); return; }
@@ -1188,8 +1295,31 @@ document.addEventListener('click', async e => {
   if (t.id === 'voxB') { app.voice = !app.voice; LS.set('bingo-vox', app.voice); if (app.voice) speak('Voz ligada'); else try { speechSynthesis.cancel(); } catch {} render(); return; }
   if (t.id === 'hostB') { hostFlow(); return; }
   if (t.id === 'voiceTest') { speak([{ t: 'I… vinte e cinco!', rate: .88, pitch: 1.08 }, 'Dia de Natal!'], true); return; }
-  if (t.id === 'copyB') { try { await navigator.clipboard.writeText(gameURL()); toast('Link copiado!'); } catch { toast('Copie o link mostrado acima.'); } return; }
-  if (t.id === 'winX') { prizeRun++; $('#win').hidden = true; return; }
+  if (t.id === 'copyB') { toast((await copyText(gameURL())) ? 'Link copiado!' : 'Copie o link mostrado acima.'); return; }
+  if (t.id === 'winX') { prizeRun++; nextResolve = null; $('#win').hidden = true; return; }
+  if (t.id === 'winNextB') { nextResolve?.(); return; }
+  if (t.id === 'winPix') { prizeRun++; $('#win').hidden = true; openPix(t.dataset.uid); return; }
+  if (t.dataset.sendpix) { openPix(t.dataset.sendpix); return; }
+  if (t.id === 'pixCancel') { $('#pixDlg').close(); return; }
+  if (t.dataset.copypix) { const k = app.pix?.[t.dataset.copypix]?.chave || ''; if (await copyText(k)) { toast('Chave PIX copiada! Cole no app do banco.'); haptic(); } else toast('Toque e segure a chave para copiar.'); return; }
+  if (t.dataset.repix) {
+    if (await ask('Pedir a chave de novo?', 'Apaga a chave recebida para este prêmio e deixa o vencedor enviar outra.', 'Apagar e pedir de novo')) {
+      try { await rpc('bingo_natal_pix_apagar', { p_pin: app.pin, p_premio: t.dataset.repix }); toast('Pronto. O vencedor já pode enviar outra chave.'); } catch { toast('Não foi possível apagar.'); }
+      loadPix(true);
+    }
+    return;
+  }
+  if (t.dataset.paid) { const u = t.dataset.paid; commit(s => { const e = s.history.find(x => puid(x) === u); if (!e) return null; e.paid = e.paid ? 0 : Date.now(); return s; }); return; }
+  if (t.id === 'copyRep') {
+    const txt = [`${S.title || 'Bingo de Natal'} — prêmios`].concat((S.history || []).map(x => { const p = app.pix?.[puid(x)]; return `${MODES[x.mode].name} · ${x.names.join(', ')} · ${money(eachOf(x))} · ${hhmm(x.at)}${p ? ` · PIX ${PIXT[p.tipo] || p.tipo}: ${p.chave}${p.titular ? ' (' + p.titular + ')' : ''}` : ' · sem chave'} · ${x.paid ? 'PAGO' : 'a pagar'}`; })).join('\n');
+    toast((await copyText(txt)) ? 'Resumo copiado!' : 'Não foi possível copiar.');
+    return;
+  }
+  if (t.id === 'pixWipe') {
+    if (await ask('Apagar todas as chaves PIX?', 'Use depois de pagar todo mundo. As chaves somem do servidor; o registro dos prêmios continua.', 'Apagar chaves'))
+      try { const n = await rpc('bingo_natal_pix_apagar', { p_pin: app.pin, p_premio: null }); toast(`${n} chave(s) apagada(s).`); loadPix(true); } catch { toast('Não foi possível apagar.'); }
+    return;
+  }
   if (t.classList.contains('cell') && t.dataset.n) { tapCell(t, +t.dataset.n); return; }
   if (t.id === 'drawB') { draw(); return; }
   if (t.id === 'undoB') {
@@ -1241,6 +1371,22 @@ $('#addF').addEventListener('submit', e => {
 $('#prizeI').addEventListener('change', e => { const v = Math.round(parseFloat(e.target.value.replace(/[^0-9,.]/g, '').replace(',', '.')) * 100) / 100; if (!(v > 0)) { e.target.value = String(prizeOf(S)).replace('.', ','); return toast('Valor inválido.'); } commit(s => { s.prize = v; return s; }); });
 $('#titleI').addEventListener('change', e => { const v = e.target.value.trim().slice(0, 40) || 'Bingo de Natal'; commit(s => { s.title = v; return s; }); });
 $('#voiceS').addEventListener('change', e => { LS.set('bingo-voice-name', e.target.value); speak([{ t: 'Bê… doze!', rate: .88, pitch: 1.08 }, 'Doze badaladas'], true); });
+$('#pixT').addEventListener('change', pixType);
+$('#pixF').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = $('#pixT').value, k = $('#pixK').value.trim(), n = $('#pixN').value.trim(), m = me();
+  if (!pixFor || !m) return;
+  if (!pixValid(t, k)) { $('#pixErr').textContent = `Confira a chave: ela não parece ${PIXT[t] === 'E-mail' ? 'um e-mail' : t === 'aleatoria' ? 'uma chave aleatória' : 'um ' + PIXT[t]} válido.`; return; }
+  $('#pixErr').textContent = '';
+  $('#pixGo').disabled = true;
+  try {
+    await rpc('bingo_natal_pix_enviar', { p_premio: pixFor, p_jogador: m.id, p_tipo: t, p_chave: k, p_titular: n || null });
+    LS.set('bingo-pixok:' + pixFor, true); $('#pixDlg').close(); toast('Chave enviada ao anfitrião!'); haptic();
+  } catch (err) {
+    if (err?.code === 'pix_ja_enviado') { LS.set('bingo-pixok:' + pixFor, true); $('#pixDlg').close(); toast('Já há uma chave para este prêmio. Se precisar trocar, fale com o anfitrião.'); }
+    else { $('#pixErr').textContent = 'Não foi possível enviar. Verifique a internet e tente de novo.'; }
+  } finally { $('#pixGo').disabled = false; render(); }
+});
 $('#autoT').addEventListener('change', e => { app.auto = e.target.checked; LS.set('bingo-auto', app.auto); render(); });
 $('#globeT').addEventListener('change', e => { app.globe = e.target.checked; LS.set('bingo-globe', app.globe); if (app.globe) app.tab = 'caller'; render(); });
 document.addEventListener('submit', e => {
@@ -1400,7 +1546,7 @@ function start() {
   render(); renderFoot();
   setTimeout(() => { if (app.conn === 'wait') { app.conn = 'slow'; render(); } }, 10000);
   refresh(); realtime(); checkHost();
-  setInterval(() => { if (!document.hidden) refresh(); }, 5000);
+  setInterval(() => { if (!document.hidden) { refresh(); loadPix(); } }, 5000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   addEventListener('online', refresh);
 }
