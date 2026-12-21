@@ -123,7 +123,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
 
     <div class="cvsec" id="cvFirst">
       <h2 class="cvh">Seu número da sorte</h2>
-      <p>Gire o globo e descubra o número que vai te acompanhar na noite.</p>
+      <p>Gire o globo e ganhe o seu número, só seu. Ele vale no <b style="color:var(--gold2)">primeiro desempate</b> do jogo: se duas pessoas fizerem bingo na mesma bola, leva quem tiver o maior número da sorte. Nos desempates seguintes, cada um recebe uma bola sorteada na hora.</p>
       <button class="globe" id="luckyB" aria-label="Girar o globo e sortear meu número da sorte"><span class="glass"><i style="--c:#b3122e;--x:59px;--y:77px;--dx:-2px;--dy:4px;--d:-0.10s"></i><i style="--c:#0f7a4a;--x:123px;--y:126px;--dx:-11px;--dy:-5px;--d:-1.17s"></i><i style="--c:#b8901f;--x:82px;--y:85px;--dx:-13px;--dy:-14px;--d:-0.87s"></i><i style="--c:#1f4fa8;--x:26px;--y:88px;--dx:-12px;--dy:1px;--d:-0.85s"></i><i style="--c:#6b2a7a;--x:123px;--y:73px;--dx:-7px;--dy:4px;--d:-1.25s"></i><i style="--c:#b3122e;--x:25px;--y:108px;--dx:-13px;--dy:-9px;--d:-0.09s"></i><i style="--c:#0f7a4a;--x:127px;--y:75px;--dx:-5px;--dy:-3px;--d:-0.29s"></i><i style="--c:#b8901f;--x:33px;--y:97px;--dx:3px;--dy:5px;--d:-0.36s"></i><i style="--c:#1f4fa8;--x:92px;--y:82px;--dx:-3px;--dy:-13px;--d:-1.10s"></i><i style="--c:#6b2a7a;--x:26px;--y:65px;--dx:5px;--dy:-10px;--d:-0.99s"></i><i style="--c:#b3122e;--x:86px;--y:112px;--dx:10px;--dy:-6px;--d:-0.93s"></i><i style="--c:#0f7a4a;--x:76px;--y:104px;--dx:-5px;--dy:-9px;--d:-1.59s"></i><i style="--c:#b8901f;--x:107px;--y:89px;--dx:-12px;--dy:2px;--d:-0.60s"></i><i style="--c:#1f4fa8;--x:81px;--y:101px;--dx:9px;--dy:-2px;--d:-0.58s"></i></span><span class="stand"></span><span class="tap">Toque para girar</span></button>
       <div id="luckyOut"></div>
       <p class="luckytxt" id="luckyTxt"></p>
@@ -142,7 +142,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
       <ol class="steps">
         <li><span>1</span><div><b>Toque no seu nome</b><p>Sua cartela aparece no celular. Cada pessoa tem uma cartela diferente.</p></div></li>
         <li><span>2</span><div><b>Acompanhe o sorteio</b><p>As bolas aparecem na hora em todos os celulares. Quando sair um número da sua cartela, ele brilha: toque nele para marcar. O celular vibra.</p></div></li>
-        <li><span>3</span><div><b>Ganhe os prêmios</b><p>Quem completar primeiro a Linha, depois os Quatro cantos, a Moldura e a Cartela cheia leva R$ 50 em cada. Se duas pessoas completarem na mesma bola, cada uma recebe uma bola de desempate: o maior número leva o prêmio.</p></div></li>
+        <li><span>3</span><div><b>Ganhe os prêmios</b><p>Quem completar primeiro a Linha, depois os Quatro cantos, a Moldura e a Cartela cheia leva R$ 50 em cada. Se duas pessoas completarem na mesma bola, no primeiro desempate vence o maior número da sorte; nos seguintes, uma bola sorteada na hora para cada um decide.</p></div></li>
       </ol>
     </div>
 
@@ -282,7 +282,7 @@ input[type=text]::placeholder{color:#7f9286}
       <li>Toque no seu nome para receber sua cartela.</li>
       <li>O anfitrião sorteia as bolas; elas aparecem em todos os celulares na hora.</li>
       <li>Quando sair um número da sua cartela, ele brilha: toque nele para marcar. O celular vibra quando você acerta.</li>
-      <li>São 4 prêmios em sequência, com as mesmas bolas: Linha, Quatro cantos, Moldura e Cartela cheia. Quem completar primeiro cada um ganha R$ 50. Se houver empate na mesma bola, uma bola de desempate para cada um decide: o maior número leva.</li>
+      <li>São 4 prêmios em sequência, com as mesmas bolas: Linha, Quatro cantos, Moldura e Cartela cheia. Quem completar primeiro cada um ganha R$ 50. Se houver empate na mesma bola: no primeiro desempate do jogo vence o maior número da sorte (cada pessoa gira o seu depois de escolher o nome); nos seguintes, cada empatado recebe uma bola de desempate sorteada na hora e o maior leva.</li>
     </ol></details>
   </div>
 
@@ -315,6 +315,7 @@ input[type=text]::placeholder{color:#7f9286}
   </style>
   <div id="game" hidden>
     <div id="pixCard" class="pixcard" hidden></div>
+    <div id="luckyBox" class="luckybox" hidden></div>
     <div class="cardwrap">
       <div class="cardhead"><strong id="cardName"></strong><span id="cardRound"></span></div>
       <div class="grid" id="letters"></div>
@@ -375,6 +376,13 @@ input[type=text]::placeholder{color:#7f9286}
 .pz .row3 .btn{min-height:44px;padding:0 16px;font-size:14.5px}
 .paid{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(15,122,74,.35);color:#9fe3bf;font-weight:800;font-size:13px}
 .topay{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(214,178,94,.16);color:var(--gold2);font-weight:800;font-size:13px}
+.luckybox{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:10px 12px;border-radius:18px;border:1px solid var(--line);background:rgba(12,45,32,.7)}
+.luckybox .ball{--s:46px}
+.luckybox p{margin:0;font-size:14px;line-height:1.35;color:var(--muted);flex:1}
+.luckybox p b{display:block;font-size:15.5px;color:var(--gold2)}
+.luckybox.ask{border-color:var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.2),rgba(214,178,94,.06));animation:glow 1.6s ease-in-out infinite alternate;flex-wrap:wrap}
+.luckybox.ask .btn{flex:1 1 100%}
+.nm .lk{font-style:normal;font-size:12px;font-weight:800;color:var(--gold3);margin-left:6px}
 .pixcard{margin-bottom:14px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.22),rgba(214,178,94,.06));box-shadow:0 0 30px rgba(243,220,154,.18)}
 .pixcard h3{margin:0 0 4px;font:800 20px/1.2 Cinzel,serif;color:var(--gold2)}
 .pixcard p{margin:0 0 10px;color:var(--ivory)}
@@ -638,7 +646,7 @@ function evalCells(cells, has, mode) {
 
 let S = null;
 const canSpeak = 'speechSynthesis' in window;
-const app = { conn: 'wait', pid: null, tab: 'player', tabSet: false, canCall: false, globe: false, localName: '', drawing: false, prevCount: null, histCount: null, loaded: false, prevDaub: new Set(), cardKey: '', auto: LS.get('bingo-auto', true), sound: LS.get('bingo-snd', true), voice: false, pin: LS.get('bingo-pin', ''), hasHost: null };
+const app = { conn: 'wait', pid: null, tab: 'player', tabSet: false, canCall: false, globe: false, localName: '', drawing: false, prevCount: null, histCount: null, loaded: false, prevDaub: new Set(), cardKey: '', auto: LS.get('bingo-auto', true), sound: LS.get('bingo-snd', true), voice: false, pin: LS.get('bingo-pin', ''), hasHost: null, lucky: {} };
 
 const live = () => app.conn === 'live';
 const autoOn = () => app.canCall && app.auto;
@@ -740,7 +748,7 @@ function renderPlayer() {
   $('#rankBlockP').hidden = !isLive || !S.players.length;
   if (isLive) $('#rankP').innerHTML = rankHTML();
   renderHist('#histP', '#histBlockP', false);
-  renderPixCard();
+  renderPixCard(); renderLuckyBox();
   renderBoard();
 }
 
@@ -811,7 +819,7 @@ function rankHTML() {
   if (!st.length) return '<p class="note">Nenhum jogador cadastrado ainda.</p>';
   return st.map((p, i) => `<button data-peek="${esc(p.id)}" class="${p.id === app.pid ? 'me' : ''}">
     <span class="pos">${i + 1}</span>
-    <span class="nm"><span>${esc(p.name)}${p.id === app.pid ? '<em>você</em>' : ''}</span><i style="--w:${Math.round(p.pct * 100)}%"></i></span>
+    <span class="nm"><span>${esc(p.name)}${p.id === app.pid ? '<em>você</em>' : ''}${app.lucky[p.id] ? `<em class="lk">✦ ${app.lucky[p.id]}</em>` : ''}</span><i style="--w:${Math.round(p.pct * 100)}%"></i></span>
     <span class="lbl ${p.left === 0 ? 'win' : p.left === 1 ? 'one' : ''}">${p.left === 0 ? 'BINGO' : p.left === 1 ? 'Por uma!' : 'Faltam ' + p.left}</span>
   </button>`).join('');
 }
@@ -831,7 +839,7 @@ function renderHist(sel, block, host) {
   const many = h.some(x => x.round !== h[0].round);
   let html = h.map(x => {
     const pix = host ? app.pix?.[puid(x)] : null;
-    const meta = [x.ball ? `bola ${x.balls}ª · ${LET[li(x.ball)]} ${x.ball}` : '', hhmm(x.at), x.tie ? 'desempate' : ''].filter(Boolean).join(' · ');
+    const meta = [x.ball ? `bola ${x.balls}ª · ${LET[li(x.ball)]} ${x.ball}` : '', hhmm(x.at), x.tie ? (x.tieBy === 'bola' ? 'desempate por bola' : 'desempate pelo número da sorte') : ''].filter(Boolean).join(' · ');
     return `<div class="pz">
       <div class="pzh"><b>${many ? `Jogo ${x.round} · ` : ''}${esc(MODES[x.mode]?.name || x.mode)}</b><span>${money(eachOf(x))}</span></div>
       <p>${esc(x.names.join(', '))}</p>
@@ -919,7 +927,7 @@ function renderCaller() {
   $('#rankBlockC').hidden = !live();
   if (live()) $('#rankC').innerHTML = rankHTML();
   $('#playersBlock').hidden = !live();
-  $('#plist').innerHTML = S.players.map(p => `<span>${esc(p.name)}<button data-del="${esc(p.id)}" aria-label="Remover ${esc(p.name)}">×</button></span>`).join('');
+  $('#plist').innerHTML = S.players.map(p => `<span>${esc(p.name)}${app.lucky[p.id] ? ` <small class="muted">✦ ${app.lucky[p.id]}</small>` : ''}<button data-del="${esc(p.id)}" aria-label="Remover ${esc(p.name)}">×</button></span>`).join('');
   renderHist('#histC', '#histBlockC', true); loadPix();
   const ti = $('#titleI'); if (document.activeElement !== ti) ti.value = S.title || '';
   const pi = $('#prizeI'); if (document.activeElement !== pi) pi.value = String(prizeOf(S)).replace('.', ',');
@@ -1006,7 +1014,7 @@ function reveal(n) {
   const b = $('#big');
   b.classList.remove('pop', 'spin'); void b.offsetWidth; b.classList.add('pop');
   chime(); say(n);
-  if (n === LS.get('bingo-lucky', 0)) setTimeout(() => { toast(`Saiu o seu número da sorte: ${LET[li(n)]} ${n}!`); haptic(); }, 600);
+  if (n === myLucky()) setTimeout(() => { toast(`Saiu o seu número da sorte: ${LET[li(n)]} ${n}!`); haptic(); }, 600);
   try { navigator.vibrate?.(50); } catch {}
 }
 function confetti() {
@@ -1039,18 +1047,19 @@ async function tieSeq(tieE, run) {
   $('#winH').textContent = 'Empate!'; restartAnim($('#winH'));
   const nm = tieE.tie.map(t => t.name);
   $('#winWho').textContent = `${nm.slice(0, -1).join(', ')} e ${nm[nm.length - 1]} completaram na mesma bola`;
-  $('#winSub').textContent = 'Bola de desempate: o maior número leva';
+  const bySorte = tieE.tieBy !== 'bola';
+  $('#winSub').textContent = bySorte ? '1º desempate: vale o número da sorte. O maior leva!' : 'Bola de desempate sorteada agora para cada um. O maior leva!';
   $('#winNext').textContent = ''; $('#winPix').hidden = true; $('#winNextB').hidden = true;
   tb.innerHTML = tieE.tie.map((t, i) => `<div class="tr" id="tr${i}"><span>${esc(t.name)}</span><div class="slot">?</div></div>`).join('');
   tb.hidden = false; $('#win').hidden = false;
   chime([660, 880]);
-  speak([{ t: `Empate na ${MODES[tieE.mode].name}!`, rate: .9, pitch: 1.1 }, 'Bola de desempate. O maior número leva.']);
+  speak([{ t: `Empate na ${MODES[tieE.mode].name}!`, rate: .9, pitch: 1.1 }, bySorte ? 'Primeiro desempate: vale o número da sorte. O maior leva.' : 'Bola de desempate para cada um. O maior leva.']);
   await sleep(reduce ? 300 : 2400);
   for (let i = 0; i < tieE.tie.length; i++) {
     if (run !== prizeRun) return;
     const t = tieE.tie[i];
     $(`#tr${i} .slot`).outerHTML = ballHTML(t.n);
-    chime([988]); haptic(); speak(`${t.name}: ${t.n}`);
+    chime([988]); haptic(); speak(bySorte ? `${t.name}, número da sorte ${t.n}` : `${t.name}: ${t.n}`);
     await sleep(reduce ? 300 : 1700);
   }
   if (run !== prizeRun) return;
@@ -1068,7 +1077,7 @@ async function showPrize(entries) {
     $('#winMode').innerHTML = `${patIcon(e.mode).replace('class="pi"', 'class="pi wpi"')}<span>${esc(MODES[e.mode].name)}</span>`;
     $('#winH').textContent = 'BINGO!'; restartAnim($('#winH')); restartAnim($('#winMode'));
     $('#winWho').textContent = mine ? `Você ganhou ${money(eachOf(e))}!` : e.names.join(' · ');
-    $('#winSub').textContent = [mine ? '' : money(eachOf(e)), e.tie ? 'no desempate' : '', entries.length > 1 ? `prêmio ${i + 1} de ${entries.length} nesta bola` : ''].filter(Boolean).join(' · ');
+    $('#winSub').textContent = [mine ? '' : money(eachOf(e)), e.tie ? (e.tieBy === 'bola' ? 'na bola de desempate' : 'pelo número da sorte') : '', entries.length > 1 ? `prêmio ${i + 1} de ${entries.length} nesta bola` : ''].filter(Boolean).join(' · ');
     $('#winNext').textContent = last ? (S.done ? 'Fim do bingo! Veja os prêmios da noite.' : `Agora valendo: ${MODES[S.mode].name}`) : `E tem mais: ${MODES[entries[i + 1].mode].name}!`;
     const pend = last ? entries.find(x => (x.ids || []).includes(myId) && !pixSent(puid(x))) : null;
     $('#winPix').hidden = !pend; $('#winPix').dataset.uid = pend ? puid(pend) : '';
@@ -1246,13 +1255,18 @@ function resolve(s) {
     const prize = prizeOf(s);
     let win = w, tie = null;
     if (w.length > 1) {
-      /* Desempate: cada empatado recebe uma bola diferente de 1 a 75; o maior número leva o prêmio inteiro. */
+      /* 1º desempate do jogo: vale o número da sorte (único por pessoa; quem não tinha ganha um antes, em prepLucky).
+         Do 2º desempate em diante: bolas de desempate novas, sorteadas só para aquele caso (sem repetir).
+         Nos dois casos o maior número leva o prêmio inteiro. */
+      const first = !s.history.some(x => x.round === s.round && x.tie);
       const pool = []; for (let n = 1; n <= 75; n++) pool.push(n);
-      tie = w.map(p => ({ id: p.id, name: p.name, n: pool.splice(rint(pool.length), 1)[0] }));
+      if (first) { const used = new Set(Object.values(app.lucky || {})); for (let k = pool.length - 1; k >= 0; k--) if (used.has(pool[k])) pool.splice(k, 1); }
+      tie = w.map(p => ({ id: p.id, name: p.name, n: (first ? app.lucky?.[p.id] : null) ?? pool.splice(rint(pool.length), 1)[0] }));
+      tie.byLucky = first;
       const top = tie.reduce((a, b) => (b.n > a.n ? b : a));
       win = w.filter(p => p.id === top.id);
     }
-    s.history.push({ uid: rid(), at: Date.now(), round: s.round, mode: s.mode, names: win.map(p => p.name), ids: win.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: prize, tie });
+    s.history.push({ uid: rid(), at: Date.now(), round: s.round, mode: s.mode, names: win.map(p => p.name), ids: win.map(p => p.id), balls: s.drawn.length, ball: s.drawn[s.drawn.length - 1], prize, each: prize, tie, tieBy: tie ? (tie.byLucky ? 'sorte' : 'bola') : null });
     const i = STAGES.indexOf(s.mode);
     if (i >= STAGES.length - 1) s.done = true; else s.mode = STAGES[i + 1];
   }
@@ -1283,7 +1297,7 @@ async function draw() {
   const rest = []; for (let n = 1; n <= 75; n++) if (!S.drawn.includes(n)) rest.push(n);
   const pick = rest[rint(rest.length)];
   const anim = useMachine();
-  if (anim) await M.spin(1900);
+  await Promise.all([anim ? M.spin(1900) : null, live() ? prepLucky(pick) : null]);
   await commit(s => { if (s.drawn.includes(pick) || s.done) return null; s.drawn.push(pick); return live() ? resolve(s) : s; });
   const ok = S.drawn[S.drawn.length - 1] === pick;
   if (anim && ok) await M.drop(pick);
@@ -1311,7 +1325,7 @@ document.addEventListener('click', async e => {
   if (t.dataset.pid && t.closest('#joinBody')) {
     const p = S?.players.find(x => x.id === t.dataset.pid); if (!p) return;
     if (!(await ask(`Você é ${p.name}?`, 'Sua cartela fica guardada neste celular. Se precisar, dá para trocar depois.', 'Sim, sou eu'))) return;
-    app.pid = p.id; LS.set('bingo-pid', app.pid); app.cardKey = ''; render(); scrollTo({ top: 0 }); toast(`Boa sorte, ${p.name}!`); haptic(); return;
+    app.pid = p.id; LS.set('bingo-pid', app.pid); app.cardKey = ''; render(); scrollTo({ top: 0 }); toast(`Boa sorte, ${p.name}!`); haptic(); syncCoverLucky(); return;
   }
   if (t.id === 'switchB') { app.pid = null; app.localName = ''; LS.set('bingo-pid', null); LS.set('bingo-lname', ''); render(); scrollTo({ top: 0 }); return; }
   if (t.id === 'localB') { enterLocal(); return; }
@@ -1320,6 +1334,7 @@ document.addEventListener('click', async e => {
   if (t.id === 'sndB') { app.sound = !app.sound; LS.set('bingo-snd', app.sound); if (app.sound) chime(); render(); return; }
   if (t.id === 'voxB') { app.voice = !app.voice; LS.set('bingo-vox', app.voice); if (app.voice) speak('Voz ligada'); else try { speechSynthesis.cancel(); } catch {} render(); return; }
   if (t.id === 'hostB') { hostFlow(); return; }
+  if (t.id === 'luckySpin') { spinLucky(); return; }
   if (t.id === 'voiceTest') { speak([{ t: 'I… vinte e cinco!', rate: .88, pitch: 1.08 }, 'Dia de Natal!'], true); return; }
   if (t.id === 'copyB') { toast((await copyText(gameURL())) ? 'Link copiado!' : 'Copie o link mostrado acima.'); return; }
   if (t.id === 'winX') { prizeRun++; nextResolve = null; $('#win').hidden = true; return; }
@@ -1457,6 +1472,57 @@ $('#coverGo').addEventListener('click', closeCover);
 $('#coverGo2').addEventListener('click', closeCover);
 $('#moreB').addEventListener('click', () => $('#cvFirst').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }));
 $('#cover').addEventListener('scroll', () => $('#moreB').classList.toggle('gone', $('#cover').scrollTop > 60), { passive: true });
+/* ---------- número da sorte (servidor) ---------- */
+
+async function loadLucky() {
+  try {
+    const rows = await rest('/rest/v1/bingo_natal_sorte?select=jogador_id,numero');
+    const m = {}; (rows || []).forEach(r => { m[r.jogador_id] = r.numero; });
+    if (JSON.stringify(m) !== JSON.stringify(app.lucky)) { app.lucky = m; if (S) render(); syncCoverLucky(); }
+  } catch {}
+}
+const myLucky = () => { const m = me(); return m && live() ? app.lucky[m.id] : 0; };
+/* Antes de gravar uma bola: quem empataria sem número da sorte ganha um agora, no servidor. */
+async function prepLucky(pick) {
+  await loadLucky();
+  const s = structuredClone(S); if (s.drawn.includes(pick) || s.done) return;
+  s.drawn.push(pick);
+  const need = new Set();
+  let firstTie = !s.history.some(x => x.round === s.round && x.tie);
+  for (let g = 0; g < 4 && !s.done; g++) {
+    const w = standingsOf(s).filter(p => p.left === 0);
+    if (!w.length) break;
+    if (w.length > 1 && firstTie) { w.forEach(p => { if (!app.lucky[p.id]) need.add(p.id); }); firstTie = false; }
+    const i = STAGES.indexOf(s.mode); if (i >= STAGES.length - 1) s.done = true; else s.mode = STAGES[i + 1];
+  }
+  for (const id of need) { try { app.lucky[id] = await rpc('bingo_natal_sorte_girar', { p_jogador: id }); } catch {} }
+}
+function renderLuckyBox() {
+  const box = $('#luckyBox'), m = me();
+  box.hidden = !m || !live();
+  if (box.hidden) return;
+  const n = app.lucky[m.id];
+  box.classList.toggle('ask', !n);
+  box.innerHTML = n
+    ? `${ballHTML(n)}<p><b>Seu número da sorte: ${LET[li(n)]} ${n}</b>Vale no primeiro desempate do jogo: se houver empate na mesma bola, vence o maior.</p>`
+    : `<p><b>Gire o seu número da sorte</b>Ele vale no primeiro desempate do jogo: se você e outra pessoa fizerem bingo na mesma bola, vence o maior.</p><button class="btn" id="luckySpin">Girar o globo</button>`;
+}
+let spinningLucky = false;
+async function spinLucky() {
+  const m = me(); if (!m || spinningLucky) return;
+  if (app.lucky[m.id]) return;
+  spinningLucky = true; haptic();
+  try {
+    const anim = useMachine();
+    const [n] = await Promise.all([rpc('bingo_natal_sorte_girar', { p_jogador: m.id, p_pref: LS.get('bingo-lucky', 0) || null }), anim ? M.spin(1700) : null]);
+    app.lucky[m.id] = n; LS.set('bingo-lucky', n);
+    if (anim) { await M.drop(n); M.close(); }
+    render(); syncCoverLucky(true);
+    toast(`Seu número da sorte é o ${LET[li(n)]} ${n}!`); chime(); haptic();
+  } catch { M.close(); toast('Não foi possível girar agora. Tente de novo.'); }
+  finally { spinningLucky = false; }
+}
+function syncCoverLucky(fresh) { const n = myLucky(); if (n) luckyShow(n, fresh); }
 let rolling = false;
 function luckyShow(n, fresh) {
   $('#luckyB').classList.add('has');
@@ -1464,19 +1530,20 @@ function luckyShow(n, fresh) {
   $('#luckyTxt').textContent = `${LET[li(n)]} ${n}${PHR[n] ? ' · ' + PHR[n] : ''}`;
   $('#luckySub').textContent = 'Se ele sair no bingo, seu celular avisa!';
 }
-{ const lk = LS.get('bingo-lucky', 0); if (lk) luckyShow(lk); }
 $('#luckyB').addEventListener('click', async () => {
   if (rolling) return;
-  const had = LS.get('bingo-lucky', 0);
+  const m = me();
+  if (!m || !live()) { toast('Primeiro escolha o seu nome. Depois é só girar!'); haptic(); setTimeout(closeCover, 900); return; }
+  const had = app.lucky[m.id];
   if (had) { toast(`Seu número da sorte já é o ${LET[li(had)]} ${had}. Boa sorte!`); haptic(); return; }
   rolling = true; haptic();
   $('#luckyB').classList.add('roll');
-  await sleep(reduce ? 300 : 1800);
-  $('#luckyB').classList.remove('roll');
-  const n = 1 + rint(75);
-  LS.set('bingo-lucky', n);
-  luckyShow(n, true); chime(); haptic();
-  rolling = false;
+  try {
+    const [n] = await Promise.all([rpc('bingo_natal_sorte_girar', { p_jogador: m.id, p_pref: LS.get('bingo-lucky', 0) || null }), sleep(reduce ? 300 : 1800)]);
+    app.lucky[m.id] = n; LS.set('bingo-lucky', n);
+    luckyShow(n, true); chime(); haptic(); render();
+  } catch { toast('Não foi possível girar agora. Tente de novo.'); }
+  finally { $('#luckyB').classList.remove('roll'); rolling = false; }
 });
 
 /* ---------- connection ---------- */
@@ -1511,6 +1578,7 @@ async function refresh() {
   busy = true;
   try {
     const rows = await rest('/rest/v1/bingo_natal?id=eq.main&select=state');
+    loadLucky();
     fails = 0; applyRemote(rows?.[0]?.state || null);
   } catch {
     fails++;
