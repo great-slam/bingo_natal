@@ -241,6 +241,10 @@ input[type=text]{width:100%;min-height:48px;padding:0 16px;border-radius:14px;bo
 input[type=text]::placeholder{color:#7f9286}
 .row2{display:flex;gap:8px;flex-wrap:wrap}.row2>input{flex:1 1 200px}
 </style>
+<div class="wrap"><div class="tabs modesw" id="modeSw" role="tablist" hidden>
+  <button role="tab" id="swB" aria-selected="true">Bingo</button>
+  <button role="tab" id="swA" aria-selected="false">Amigo Secreto</button>
+</div></div>
 <div class="wrap"><div class="tabs" id="tabs" role="tablist" hidden>
   <button role="tab" id="tabP" aria-selected="false">Minha cartela</button>
   <button role="tab" id="tabC" aria-selected="true">Comandar sorteio</button>
@@ -313,6 +317,7 @@ input[type=text]::placeholder{color:#7f9286}
   .sw input{accent-color:var(--gold);width:18px;height:18px}
   .linkb{background:none;border:0;color:var(--gold2);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;font-size:14px}
   </style>
+  <button class="ambanner" id="amBanner" hidden></button>
   <div id="game" hidden>
     <div id="pixCard" class="pixcard" hidden></div>
     <div id="luckyBox" class="luckybox" hidden></div>
@@ -383,6 +388,39 @@ input[type=text]::placeholder{color:#7f9286}
 .luckybox.ask{border-color:var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.2),rgba(214,178,94,.06));animation:glow 1.6s ease-in-out infinite alternate;flex-wrap:wrap}
 .luckybox.ask .btn{flex:1 1 100%}
 .nm .lk{font-style:normal;font-size:12px;font-weight:800;color:var(--gold3);margin-left:6px}
+.modesw{margin-top:12px;border-color:rgba(179,18,46,.6);background:rgba(60,8,20,.45)}
+.modesw button[aria-selected=true]{background:linear-gradient(180deg,#e0485f,#a3142c);color:#fff}
+.demo{margin:10px 0 0;padding:10px 14px;border-radius:14px;border:1px dashed var(--gold);color:var(--gold2);font-weight:700;font-size:14.5px;text-align:center}
+.ambanner{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:18px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(179,18,46,.35),rgba(120,10,30,.25));color:var(--ivory);text-align:left;font-weight:700;animation:glow 1.6s ease-in-out infinite alternate}
+.ambanner svg{width:40px;height:40px;flex:none}
+.ambanner small{display:block;font-weight:600;color:var(--gold2)}
+.amstart h2{margin:0 0 6px}.amstart p{margin:0 0 12px;color:var(--muted)}
+#amigo{max-width:640px}
+.amhero{text-align:center;padding:6px 0 4px}
+.amhero .gift svg{width:74px;height:74px;filter:drop-shadow(0 10px 24px rgba(179,18,46,.45));animation:bob2 2.4s ease-in-out infinite alternate}
+@keyframes bob2{to{transform:translateY(-6px) rotate(-4deg)}}
+.amhero h1{margin:4px 0 0;font:800 clamp(34px,10vw,48px)/1.05 Cinzel,serif;letter-spacing:.04em}
+.amhero p{margin:6px auto 0;max-width:36ch;color:var(--muted);font-size:16px}
+.amcard{margin-top:16px;padding:18px 16px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(16,61,43,.85),rgba(9,34,24,.85));box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.amcard h2{margin:0 0 6px;font:800 21px/1.2 Cinzel,serif;color:var(--gold2)}
+.amcard>p{margin:0 0 12px;color:var(--muted);font-size:15.5px}
+.amcard textarea{width:100%;min-height:54px;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(6,20,14,.7);font:16px/1.4 Manrope;color:var(--ivory);resize:vertical}
+.amok{border-color:var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.18),rgba(214,178,94,.05))}
+.dicas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dicas li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:rgba(6,20,14,.55);border:1px solid rgba(214,178,94,.18);font-size:16px;line-height:1.4}
+.dicas li span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gg);color:#2a1d05;font:800 15px Manrope}
+.dicas li.new{border-color:var(--gold);background:rgba(214,178,94,.14);animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+.names button.out{opacity:.35;text-decoration:line-through}
+.names button.out::after{content:"✕";font-size:18px}
+.amstat{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.amstat span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:700;color:var(--muted)}
+.amstat span.ok{border-color:var(--gold);color:var(--gold2);background:rgba(214,178,94,.12)}
+.queue{display:grid;gap:8px;margin-top:6px}
+.queue div{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(12,45,32,.6)}
+.queue b.n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--gg);color:#2a1d05;font:800 16px 'Playfair Display',serif}
+.queue p{margin:0;font-weight:700}.queue small{display:block;color:var(--muted);font-weight:600}
+.queue .btn{min-height:40px;padding:0 12px;font-size:13.5px}
+.amhostp{margin-top:18px}.amhostp h2{margin:0 0 8px}
 .pixcard{margin-bottom:14px;padding:16px;border-radius:20px;border:1px solid var(--gold);background:linear-gradient(180deg,rgba(243,220,154,.22),rgba(214,178,94,.06));box-shadow:0 0 30px rgba(243,220,154,.18)}
 .pixcard h3{margin:0 0 4px;font:800 20px/1.2 Cinzel,serif;color:var(--gold2)}
 .pixcard p{margin:0 0 10px;color:var(--ivory)}
@@ -420,6 +458,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .pin input{width:100%;min-height:52px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:#06140e;font-size:20px;letter-spacing:.2em;margin-bottom:10px}
 </style>
 <section class="wrap pane" id="pCaller" hidden>
+  <div class="panel amstart" id="amStart" hidden></div>
   <div id="ctrl">
     <div class="ctl" style="margin-top:0">
       <button class="btn ghost" id="newB">Novo jogo</button>
@@ -469,6 +508,14 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
       <div class="ctl"><button class="btn danger" id="resetB">Zerar a noite</button></div>
     </div>
   </div>
+</section>
+<section class="wrap pane" id="amigo" hidden aria-live="polite">
+  <p class="demo" id="amDemoTag" hidden>Demonstração: só você está vendo, nada é gravado. <button class="linkb" id="amDemoOut">Sair da demonstração</button></p>
+  <div class="amhero"><span class="gift"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="27" width="46" height="31" rx="4" fill="#b3122e"/><rect x="9" y="27" width="46" height="31" rx="4" fill="url(#gsh)"/><rect x="5" y="19" width="54" height="11" rx="3" fill="#d8314d"/><rect x="28" y="19" width="8" height="39" fill="#f3dc9a"/><path d="M32 19c-5-11-19-12-17-3 1 5 11 4 17 3zm0 0c5-11 19-12 17-3-1 5-11 4-17 3z" fill="none" stroke="#f3dc9a" stroke-width="3.2" stroke-linejoin="round"/><defs><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs></svg></span><h1 class="gold">Amigo Secreto</h1><p id="amSub"></p></div>
+  <div id="amBody"></div>
+  <div id="amHost" class="panel amhostp" hidden></div>
+  <div id="amQueue"></div>
+  <p style="text-align:center"><button class="linkb" id="amToBingo">Voltar para o bingo</button></p>
 </section>
 </main>
 <div class="drawbar" id="drawbar" hidden>
@@ -678,7 +725,13 @@ function render() {
   renderHeader(); renderStage(); renderTabs(); renderPlayer(); renderCaller();
   const onPlayerTab = !(app.canCall || (app.conn === 'local' && app.globe)) || app.tab === 'player';
   $('#stage').hidden = onPlayerTab && !me();
-  const bar = (app.canCall && live()) || (app.conn === 'local' && app.globe);
+  const ph = amPhase();
+  const showAm = !!ph && (app.amView ? app.amView === 'amigo' : (ph !== 'cadastro' || !!S?.done));
+  $('#modeSw').hidden = !ph; $('#swB').setAttribute('aria-selected', String(!showAm)); $('#swA').setAttribute('aria-selected', String(showAm));
+  $('#amDemoTag').hidden = !amDemo();
+  renderAmigo(showAm);
+  if (showAm) { $('#stage').hidden = true; $('#tabs').hidden = true; $('#pPlayer').hidden = true; $('#pCaller').hidden = true; }
+  const bar = !showAm && ((app.canCall && live()) || (app.conn === 'local' && app.globe));
   $('#drawbar').hidden = !bar; document.body.classList.toggle('hasbar', !!bar);
 }
 
@@ -1322,7 +1375,7 @@ document.addEventListener('click', async e => {
   const t = e.target.closest('button, [data-pid], [data-copypix]');
   if (!t) return;
   if (t.id === 'tabP' || t.id === 'tabC') { app.tab = t.id === 'tabC' ? 'caller' : 'player'; app.tabSet = true; render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
-  if (t.dataset.pid && t.closest('#joinBody')) {
+  if (t.dataset.pid && t.closest('#joinBody, #amJoin')) {
     const p = S?.players.find(x => x.id === t.dataset.pid); if (!p) return;
     if (!(await ask(`Você é ${p.name}?`, 'Sua cartela fica guardada neste celular. Se precisar, dá para trocar depois.', 'Sim, sou eu'))) return;
     app.pid = p.id; LS.set('bingo-pid', app.pid); app.cardKey = ''; render(); scrollTo({ top: 0 }); toast(`Boa sorte, ${p.name}!`); haptic(); syncCoverLucky(); return;
@@ -1335,6 +1388,64 @@ document.addEventListener('click', async e => {
   if (t.id === 'voxB') { app.voice = !app.voice; LS.set('bingo-vox', app.voice); if (app.voice) speak('Voz ligada'); else try { speechSynthesis.cancel(); } catch {} render(); return; }
   if (t.id === 'hostB') { hostFlow(); return; }
   if (t.id === 'luckySpin') { spinLucky(); return; }
+  if (t.id === 'amBanner' || t.dataset.amview === 'amigo') { app.amView = 'amigo'; render(); scrollTo({ top: 0 }); loadAmigo(true); return; }
+  if (t.id === 'amToBingo' || t.id === 'swB') { app.amView = 'bingo'; render(); scrollTo({ top: 0 }); return; }
+  if (t.id === 'swA' || t.id === 'swA2') { app.amView = 'amigo'; render(); scrollTo({ top: 0 }); loadAmigo(true); return; }
+  if (t.id === 'amDemo') { demoStart(); render(); scrollTo({ top: 0 }); loadAmigo(true); return; }
+  if (t.id === 'amDemoOut') { app.am.demo = false; app.am.d = null; app.am.seen = null; app.am.mine = null; app.am.status = null; app.amView = 'bingo'; render(); scrollTo({ top: 0 }); loadAmigo(true); return; }
+  if (t.id === 'amOpen') {
+    if (await ask('Liberar o Amigo Secreto para todos?', 'Todos os celulares passam a ver o Amigo Secreto e podem informar quem tiraram. O bingo continua do mesmo jeito, com tudo o que já foi registrado; dá para alternar entre os dois no topo da tela.', 'Liberar')) {
+      app.am.demo = false; app.am.d = null; app.am.seen = null;
+      commit(s => { s.ss = { phase: 'cadastro', round: 0, delivered: {}, open: true, at: Date.now() }; return s; }).then(() => { app.amView = 'amigo'; render(); loadAmigo(true); });
+    }
+    return;
+  }
+  if (t.dataset.amt) {
+    const id = t.dataset.amt;
+    if (!(await ask(`Você tirou ${nameOf(id)}?`, 'Isso fica em segredo. Ninguém vai ver, nem o anfitrião.', 'Sim, tirei'))) return;
+    app.am.pick = id; app.am.step = 'tips'; render(); scrollTo({ top: 0 }); return;
+  }
+  if (t.id === 'amBack') { app.am.step = 'pick'; render(); return; }
+  if (t.id === 'amEdit') { app.am.step = 'pick'; app.am.pick = null; app.am.forceEdit = true; render(); return; }
+  if (t.id === 'amSave') {
+    const m = me(); if (!m || !app.am.pick) return;
+    const dicas = ['#amT1', '#amT2', '#amT3'].map(s => $(s).value.trim()).filter(Boolean);
+    t.disabled = true;
+    try {
+      const tok = await AM.registrar(m.id, app.am.pick, dicas, amTok());
+      if (!amDemo()) LS.set('bingo-am:' + m.id, tok); app.am.step = 'done'; app.am.forceEdit = false; app.am.pick = null;
+      toast('Segredo guardado!'); haptic(); loadAmigo(true);
+    } catch (e) {
+      t.disabled = false;
+      toast(e?.code === 'ja_tirado' ? 'Alguém já informou que tirou essa pessoa. Confira o seu papelzinho.' : e?.code === 'ja_registrado' ? 'Este nome já foi cadastrado em outro celular. Fale com o anfitrião.' : e?.code === 'fora_do_cadastro' ? 'O cadastro já foi encerrado.' : 'Não foi possível guardar. Tente de novo.');
+    }
+    render(); return;
+  }
+  if (t.dataset.amg) {
+    const id = t.dataset.amg, m = me();
+    if (!(await ask(`Seu palpite: ${nameOf(id)}?`, 'Você tem 1 palpite por rodada.', 'Confirmar palpite'))) return;
+    try {
+      const r = await AM.palpitar(m.id, amTok(), id);
+      if (r?.certo) { haptic(); toast('Acertou!'); }
+      else { toast(`Não foi ${nameOf(id)}. Na próxima rodada vem outra dica!`); try { navigator.vibrate?.([60, 80, 60]); } catch {} }
+    } catch (e) { toast(e?.code === 'ja_palpitou' ? 'Você já deu o palpite desta rodada.' : e?.code === 'fora_do_jogo' ? 'A rodada ainda não começou.' : 'Não foi possível enviar o palpite.'); }
+    loadAmigo(true); return;
+  }
+  if (t.id === 'amGo') {
+    if (amDemo()) S.players.forEach(p => { if (!app.am.d.reg[p.id]) app.am.d.reg[p.id] = { tok: 'demo' }; });
+    const total = S.players.length, n = (app.am.status?.registrados || []).length;
+    if (!(await ask('Começar a brincadeira?', n < total ? `Só ${n} de ${total} informaram quem tiraram. Quem não informou fica de fora dos palpites.` : 'Todos já informaram. Cada celular vai receber a primeira dica.', 'Começar'))) return;
+    amSet(ss => { ss.phase = 'jogo'; ss.round = 1; });
+    speak('Começou o amigo secreto! Primeira dica liberada.');
+    return;
+  }
+  if (t.id === 'amNext') {
+    if (amDemo() && app.am.d.ss.round === 1) { const o = S.players.map(p => p.id).filter(id => id !== me()?.id && id !== app.am.d.giver); if (o.length >= 2) app.am.d.pal.push({ rec: o[0], rodada: 1, pal: o[1], certo: true }); }
+    amSet(ss => { ss.round = (ss.round || 0) + 1; }); return;
+  }
+  if (t.id === 'amEnd') { if (await ask('Encerrar o Amigo Secreto?', 'A tela final de Feliz Natal aparece para todos.', 'Encerrar')) amSet(ss => { ss.phase = 'fim'; }); return; }
+  if (t.id === 'amReopen') { amSet(ss => { ss.phase = 'jogo'; }); return; }
+  if (t.dataset.amdel) { const r = t.dataset.amdel; amSet(ss => { ss.delivered = { ...(ss.delivered || {}), [r]: Date.now() }; }); return; }
   if (t.id === 'voiceTest') { speak([{ t: 'I… vinte e cinco!', rate: .88, pitch: 1.08 }, 'Dia de Natal!'], true); return; }
   if (t.id === 'copyB') { toast((await copyText(gameURL())) ? 'Link copiado!' : 'Copie o link mostrado acima.'); return; }
   if (t.id === 'winX') { prizeRun++; nextResolve = null; $('#win').hidden = true; return; }
@@ -1546,6 +1657,180 @@ $('#luckyB').addEventListener('click', async () => {
   finally { $('#luckyB').classList.remove('roll'); rolling = false; }
 });
 
+
+/* ---------- amigo secreto ---------- */
+const GIFT_SVG = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="9" y="27" width="46" height="31" rx="4" fill="#b3122e"/><rect x="9" y="27" width="46" height="31" rx="4" fill="url(#gsh)"/><rect x="5" y="19" width="54" height="11" rx="3" fill="#d8314d"/><rect x="28" y="19" width="8" height="39" fill="#f3dc9a"/><path d="M32 19c-5-11-19-12-17-3 1 5 11 4 17 3zm0 0c5-11 19-12 17-3-1 5-11 4-17 3z" fill="none" stroke="#f3dc9a" stroke-width="3.2" stroke-linejoin="round"/><defs><linearGradient id="gsh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs></svg>`;
+app.am = { status: null, mine: null, seen: null, step: 'pick', pick: null, mineRound: -1 };
+const amDemo = () => !!app.am.demo;
+const amSS = () => (amDemo() ? app.am.d.ss : S?.ss) || {};
+const amPhase = () => amDemo() ? app.am.d.ss.phase : ((live() && S?.ss?.open && S.ss.phase) || '');
+const amTok = () => { const m = me(); if (!m) return ''; return amDemo() ? (app.am.d.reg[m.id]?.tok || '') : LS.get('bingo-am:' + m.id, ''); };
+/* Demonstração local para o anfitrião: mesmas telas, dados de exemplo, nada vai ao servidor. */
+function demoStart() {
+  const m = me(), ids = S.players.map(p => p.id), others = ids.filter(id => id !== m?.id);
+  app.am.demo = true; app.am.seen = null; app.am.step = 'pick'; app.am.pick = null; app.am.forceEdit = false; app.am.mineRound = -1;
+  app.am.d = { ss: { phase: 'cadastro', round: 0, delivered: {} }, reg: {}, pal: [], giver: others[rint(others.length)], extra: others.filter(Boolean) };
+  app.amView = 'amigo';
+}
+function demoAuto(g) {
+  const nm = nameOf(g), letters = nm.replace(/[^\p{L}]/gu, '').length;
+  const prizes = (S.history || []).filter(x => (x.ids || []).includes(g)).length, lk = app.lucky[g];
+  const out = ['(Exemplo de dica escrita pelo seu amigo) Adoro uma boa sobremesa.', '(Exemplo) Sou quem mais ri nas fotos da família.',
+    `O nome de quem te tirou tem ${letters} letras.`,
+    prizes ? `Quem te tirou ganhou ${prizes} prêmio${prizes > 1 ? 's' : ''} no bingo de hoje.` : 'Quem te tirou não ganhou nenhum prêmio no bingo de hoje.'];
+  if (lk) { const c = (lk - 1) / 15 | 0; out.push(`O número da sorte de quem te tirou é da coluna ${LET[c]} (entre ${c * 15 + 1} e ${c * 15 + 15}).`); }
+  out.push(`O nome de quem te tirou começa com a letra ${nm[0].toUpperCase()}.`);
+  return out;
+}
+const AM = {
+  async status() {
+    if (!amDemo()) return rpc('bingo_natal_amigo_status');
+    const d = app.am.d, r = d.ss.round || 0;
+    return { registrados: Object.keys(d.reg), rodada_palpites: d.pal.filter(x => x.rodada === r).map(x => x.rec), acertos: d.pal.filter(x => x.certo).map(x => ({ recebedor: x.rec, doador: x.pal, rodada: x.rodada })) };
+  },
+  async meu(id, tok) {
+    if (!amDemo()) return rpc('bingo_natal_amigo_meu', { p_jogador: id, p_token: tok });
+    const d = app.am.d, r = d.ss.round || 0, all = demoAuto(d.giver), pals = d.pal.filter(x => x.rec === id), ok = pals.find(x => x.certo);
+    return { tem_amigo: true, rodada: r, dicas: all.slice(0, r), total_dicas: all.length, palpites: pals.map(x => ({ rodada: x.rodada, palpite: x.pal, certo: x.certo })), acertou: !!ok, doador: ok ? d.giver : null };
+  },
+  async registrar(id, pick, dicas, tok) {
+    if (!amDemo()) return rpc('bingo_natal_amigo_registrar', { p_jogador: id, p_tirou: pick, p_dicas: dicas, p_token: tok || null });
+    app.am.d.reg[id] = { pick, dicas, tok: 'demo' }; return 'demo';
+  },
+  async palpitar(id, tok, guess) {
+    if (!amDemo()) return rpc('bingo_natal_amigo_palpitar', { p_jogador: id, p_token: tok, p_palpite: guess });
+    const d = app.am.d, r = d.ss.round || 0;
+    if (d.pal.some(x => x.rec === id && x.rodada === r)) { const e = new Error('ja_palpitou'); e.code = 'ja_palpitou'; throw e; }
+    const certo = guess === d.giver; d.pal.push({ rec: id, rodada: r, pal: guess, certo }); return { certo };
+  }
+};
+/* Muda a fase: de verdade (grava no jogo, todos veem) ou só na demonstração. */
+function amSet(fn) {
+  if (amDemo()) { fn(app.am.d.ss); render(); return loadAmigo(true); }
+  return commit(s => { s.ss = { ...(s.ss || {}) }; fn(s.ss); return s; }).then(() => loadAmigo(true));
+}
+const nameOf = id => S?.players.find(p => p.id === id)?.name || '—';
+let amBusy = false;
+async function loadAmigo(force) {
+  if (!amPhase() || amBusy) return;
+  amBusy = true;
+  try {
+    const st = await AM.status();
+    const before = JSON.stringify(app.am.status);
+    app.am.status = st;
+    const tok = amTok(), m = me();
+    if (tok && m) {
+      try { app.am.mine = await AM.meu(m.id, tok); }
+      catch (e) { if (e?.code === 'token_invalido') { LS.set('bingo-am:' + m.id, ''); app.am.mine = null; } }
+    } else app.am.mine = null;
+    // novos acertos: comemorar em todos os celulares (não na primeira carga)
+    const ac = st.acertos || [];
+    if (app.am.seen == null) app.am.seen = ac.length;
+    else if (ac.length > app.am.seen) { const fresh = ac.slice(app.am.seen); app.am.seen = ac.length; celebrateAmigo(fresh, ac); }
+    if (force || before !== JSON.stringify(st) || true) render();
+  } catch {} finally { amBusy = false; }
+}
+let amRun = 0;
+async function celebrateAmigo(list, all) {
+  const run = ++amRun, myId = me()?.id;
+  for (let i = 0; i < list.length; i++) {
+    if (run !== amRun) return;
+    const a = list[i], pos = all.indexOf(a) + 1, rec = nameOf(a.recebedor), giv = nameOf(a.doador);
+    $('#tieBox').hidden = true; $('#winPix').hidden = true;
+    $('#winMode').innerHTML = `<span class="gift" style="display:inline-block;width:44px">${GIFT_SVG}</span><span>Amigo secreto</span>`;
+    $('#winH').textContent = a.recebedor === myId ? 'Você descobriu!' : 'Descobriu!'; restartAnim($('#winH'));
+    $('#winWho').textContent = a.recebedor === myId ? `Quem te tirou foi ${giv}!` : a.doador === myId ? `${rec} descobriu que foi você!` : `${rec} descobriu: foi ${giv}!`;
+    $('#winSub').textContent = `${pos}º presente da noite`;
+    $('#winNext').textContent = a.doador === myId ? `Hora de entregar o presente para ${rec}!` : `Hora do presente! ${giv}, pode entregar.`;
+    $('#winNextB').hidden = i === list.length - 1;
+    $('#win').hidden = false;
+    chime([784, 988, 1175, 1568]); haptic(); confetti();
+    speak([{ t: `${rec} descobriu!`, rate: .9, pitch: 1.1 }, `Quem tirou ${rec} foi ${giv}. Hora do presente!`]);
+    if (i < list.length - 1) await waitNext(reduce ? 2500 : 7000);
+  }
+}
+function namesGrid(ids, attr, out = new Set()) {
+  return `<div class="names">${ids.map(id => `<button ${attr}="${esc(id)}" class="${out.has(id) ? 'out' : ''}" ${out.has(id) ? 'disabled' : ''}><span>${esc(nameOf(id))}</span></button>`).join('')}</div>`;
+}
+function renderAmigo(show) {
+  const ph = amPhase(), m = me();
+  // faixa no bingo / caixa do anfitrião
+  const ban = $('#amBanner');
+  ban.hidden = !ph || show || !m;
+  if (!ban.hidden) ban.innerHTML = `${GIFT_SVG}<span>Amigo Secreto${ph === 'cadastro' && !amTok() ? ': informe quem você tirou' : ph === 'jogo' ? ': a brincadeira começou!' : ''}<small>Toque para abrir</small></span>`;
+  const st = $('#amStart');
+  st.hidden = !app.canCall || !live();
+  const realPh = (S?.ss?.open && S.ss.phase) || '';
+  if (!st.hidden) st.innerHTML = realPh
+    ? `<h2>Amigo Secreto</h2><p>${realPh === 'cadastro' ? 'Liberado para todos: cadastro aberto.' : realPh === 'jogo' ? `Rodada ${S.ss.round} em andamento.` : 'Encerrado.'}</p><button class="btn" id="swA2">Ir para o Amigo Secreto</button>`
+    : `<h2>Amigo Secreto</h2><p>Só você está vendo isto. Cada um informa no próprio celular quem tirou (em segredo); depois, a cada rodada, todos recebem uma dica sobre quem os tirou e dão um palpite. Quem acertar primeiro recebe o presente primeiro. O bingo não é afetado.</p>
+       <div class="ctl" style="margin-top:0"><button class="btn ghost" id="amDemo">Ver demonstração (só você)</button><button class="btn" id="amOpen">Liberar para todos</button></div>`;
+  $('#amigo').hidden = !show;
+  if (!show) return;
+  const status = app.am.status || { registrados: [], acertos: [], rodada_palpites: [] };
+  const reg = new Set(status.registrados || []);
+  const ids = S.players.map(p => p.id);
+  const sub = $('#amSub'), body = $('#amBody');
+  if (!m) {
+    sub.textContent = 'Primeiro, toque no seu nome.';
+    body.innerHTML = `<div class="amcard" id="amJoin">${namesGrid(ids, 'data-pid')}</div>`;
+  } else if (ph === 'cadastro') {
+    sub.textContent = 'Cada um conta, em segredo, quem tirou.';
+    if (amTok() && !app.am.forceEdit) {
+      body.innerHTML = `<div class="amcard amok"><h2>Segredo guardado</h2><p>Ninguém vê quem você tirou, nem o anfitrião. Agora é esperar todo mundo informar.</p>
+        <div class="amstat">${ids.map(id => `<span class="${reg.has(id) ? 'ok' : ''}">${reg.has(id) ? '✓' : '…'} ${esc(nameOf(id))}</span>`).join('')}</div>
+        <p style="margin:12px 0 0"><button class="linkb" id="amEdit">Corrigir quem eu tirei ou minhas dicas</button></p></div>`;
+    } else if (app.am.step === 'tips' && app.am.pick) {
+      body.innerHTML = `<div class="amcard"><h2>Dicas sobre você</h2><p>Escreva até 3 dicas sobre <b>você</b>, para ${esc(nameOf(app.am.pick))} tentar descobrir que foi você. Elas aparecem uma por rodada. Pode deixar em branco.</p>
+        <textarea id="amT1" maxlength="140" placeholder="Ex.: Adoro jogar tênis"></textarea><textarea id="amT2" maxlength="140" placeholder="Ex.: Sempre chego atrasado(a)"></textarea><textarea id="amT3" maxlength="140" placeholder="Ex.: Sou fã de chocolate"></textarea>
+        <button class="btn" id="amSave" style="width:100%">Guardar em segredo</button>
+        <p style="margin:10px 0 0"><button class="linkb" id="amBack">Voltar</button></p></div>`;
+    } else {
+      body.innerHTML = `<div class="amcard"><h2>Quem você tirou?</h2><p>Toque no nome de quem você tirou no sorteio. Fica em segredo: ninguém vê, nem o anfitrião.</p>${namesGrid(ids.filter(id => id !== m.id), 'data-amt')}</div>`;
+    }
+  } else if (ph === 'jogo') {
+    const mine = app.am.mine, r = amSS().round || 0;
+    sub.textContent = `Rodada ${r}: descubra quem te tirou!`;
+    if (!amTok()) body.innerHTML = `<div class="amcard"><h2>Você não está no cadastro</h2><p>Este celular não informou quem tirou. Fale com o anfitrião.</p></div>`;
+    else if (!mine) body.innerHTML = `<div class="amcard"><p>Carregando…</p></div>`;
+    else if (!mine.tem_amigo) body.innerHTML = `<div class="amcard"><h2>Hum…</h2><p>Ninguém informou que tirou você. Fale com o anfitrião.</p></div>`;
+    else if (mine.acertou) body.innerHTML = `<div class="amcard amok"><h2>Você descobriu!</h2><p style="font-size:19px;color:var(--ivory)">Quem te tirou foi <b style="color:var(--gold2)">${esc(nameOf(mine.doador))}</b>. Vá buscar o seu presente!</p></div>`;
+    else {
+      const wrong = new Set((mine.palpites || []).filter(x => !x.certo).map(x => x.palpite));
+      const thisRound = (mine.palpites || []).find(x => x.rodada === r);
+      const dicas = mine.dicas || [];
+      const fresh = app.am.mineRound !== r && app.am.mineRound !== -1;
+      app.am.mineRound = r;
+      body.innerHTML = `<div class="amcard"><h2>Suas dicas</h2>${dicas.length ? `<ol class="dicas">${dicas.map((d, i) => `<li class="${i === dicas.length - 1 && fresh ? 'new' : ''}"><span>${i + 1}</span><div>${esc(d)}</div></li>`).join('')}</ol>` : '<p>As dicas chegam a cada rodada.</p>'}
+        ${r > (mine.total_dicas || 0) ? '<p style="margin:10px 0 0">As dicas acabaram: use os palpites para eliminar nomes.</p>' : ''}</div>
+        <div class="amcard">${thisRound
+          ? `<h2>Palpite enviado</h2><p>Não foi ${esc(nameOf(thisRound.palpite))}. Aguarde a próxima rodada para tentar de novo.</p>`
+          : `<h2>Seu palpite</h2><p>Quem te tirou? Você tem <b>1 palpite</b> nesta rodada.</p>${namesGrid(ids.filter(id => id !== m.id), 'data-amg', wrong)}`}</div>`;
+    }
+  } else {
+    sub.textContent = 'Feliz Natal!';
+    body.innerHTML = `<div class="amcard amok"><h2>Fim da brincadeira</h2><p>Obrigado por jogar. Feliz Natal a todos!</p></div>`;
+  }
+  // fila dos presentes (pública)
+  const ac = status.acertos || [], delivered = amSS().delivered || {};
+  $('#amQueue').innerHTML = ph === 'cadastro' ? '' : `<h2>Ordem dos presentes</h2>${ac.length ? `<div class="queue">${ac.map((a, i) => `<div><b class="n">${i + 1}º</b><p>${esc(nameOf(a.recebedor))}<small>recebe de ${esc(nameOf(a.doador))} · rodada ${a.rodada}</small></p>${
+      delivered[a.recebedor] ? '<span class="paid">Entregue</span>' : app.canCall ? `<button class="btn" data-amdel="${esc(a.recebedor)}">Entregue</button>` : '<span class="topay">A entregar</span>'}</div>`).join('')}</div>` : '<p class="note">Ninguém descobriu ainda.</p>'}`;
+  // painel do anfitrião
+  const hp = $('#amHost');
+  hp.hidden = !app.canCall;
+  if (!hp.hidden) {
+    const pend = ids.filter(id => !ac.some(a => a.recebedor === id));
+    const guessed = new Set(status.rodada_palpites || []);
+    hp.innerHTML = ph === 'cadastro'
+      ? `<h2>Anfitrião</h2><p class="muted" style="margin:0 0 10px">${reg.size} de ${ids.length} informaram quem tiraram.</p><button class="btn" id="amGo" style="width:100%">Começar a brincadeira (rodada 1)</button>`
+      : ph === 'jogo'
+        ? `<h2>Anfitrião · rodada ${amSS().round}</h2><p class="muted" style="margin:0 0 8px">Palpites nesta rodada: ${pend.filter(id => guessed.has(id)).length} de ${pend.length}.</p>
+           <div class="amstat">${pend.map(id => `<span class="${guessed.has(id) ? 'ok' : ''}">${guessed.has(id) ? '✓' : '…'} ${esc(nameOf(id))}</span>`).join('')}</div>
+           <div class="ctl"><button class="btn" id="amNext">Próxima rodada (nova dica)</button><button class="btn ghost" id="amEnd">Encerrar</button></div>`
+        : `<h2>Anfitrião</h2><div class="ctl"><button class="btn ghost" id="amReopen">Reabrir a brincadeira</button></div>`;
+  }
+}
+
 /* ---------- connection ---------- */
 const gameURL = () => location.href.split('#')[0].split('?')[0];
 let qrDone = '';
@@ -1578,7 +1863,7 @@ async function refresh() {
   busy = true;
   try {
     const rows = await rest('/rest/v1/bingo_natal?id=eq.main&select=state');
-    loadLucky();
+    loadLucky(); setTimeout(loadAmigo, 50);
     fails = 0; applyRemote(rows?.[0]?.state || null);
   } catch {
     fails++;
@@ -1643,7 +1928,7 @@ function start() {
   render(); renderFoot();
   setTimeout(() => { if (app.conn === 'wait') { app.conn = 'slow'; render(); } }, 10000);
   refresh(); realtime(); checkHost();
-  setInterval(() => { if (!document.hidden) { refresh(); loadPix(); } }, 5000);
+  setInterval(() => { if (!document.hidden) { refresh(); loadPix(); loadAmigo(); } }, 5000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
   addEventListener('online', refresh);
 }
