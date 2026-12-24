@@ -115,7 +115,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
     <p class="kick">Noite de Natal em família</p>
     <h1 class="gold">Bingo<em>de Natal</em></h1>
     <figure class="photo" style="margin:0 auto"><span class="orn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></span><img src="familia.jpg" alt="A família reunida à mesa"></figure>
-    <p class="when">24 de dezembro, às 22h</p>
+    <p class="when">24 de dezembro, às 21h</p>
     <div id="cdBox"><div class="cd" id="cd"><div><b id="cdD">–</b><span>dias</span></div><div><b id="cdH">–</b><span>horas</span></div><div><b id="cdM">–</b><span>min</span></div><div><b id="cdS">–</b><span>seg</span></div></div></div>
 
     <button class="btn cvgo" id="coverGo">Escolher meu nome e ver a cartela</button>
@@ -152,7 +152,7 @@ button:active:not(:disabled){transform:scale(.96);filter:brightness(1.08)}
     </div>
   </div>
 </section>
-<script>{const s=new Date('2026-12-24T22:00:00-03:00').getTime();let seen=false;try{seen=sessionStorage.getItem('bingo-cover')==='1'}catch{}if(Date.now()>=s||seen)document.getElementById('cover').hidden=true;}</script>
+<script>{const s=new Date('2026-12-24T21:00:00-03:00').getTime();let seen=false;try{seen=sessionStorage.getItem('bingo-cover')==='1'}catch{}if(Date.now()>=s||seen)document.getElementById('cover').hidden=true;}</script>
 
 <style>
 .top{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 16px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:rgba(6,20,14,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);position:sticky;top:0;z-index:5}
@@ -433,6 +433,10 @@ input[type=text]::placeholder{color:#7f9286}
 .hand span{opacity:0;transition:opacity .5s}.hand span.on{opacity:1}
 .sig{margin-top:6px;text-align:right;font:700 clamp(26px,7.4vw,32px)/1.2 Caveat,cursive;color:#7b0a1d;opacity:0;transition:opacity .8s}.sig.on{opacity:1}
 .gbtns{display:flex;gap:10px;justify-content:center;margin:20px 0 6px}
+.gnotebtns{flex-wrap:wrap}.gnotebtns .btn:first-child{flex:1 1 100%}
+#noteView{position:fixed;inset:0;z-index:24;display:grid;place-items:center;padding:20px;overflow-y:auto;background:rgba(2,8,5,.94)}
+#noteView img{display:block;width:min(92vw,460px);border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.7);-webkit-touch-callout:default;user-select:auto}
+#noteView p{margin:12px 0 10px;text-align:center;color:var(--gold2);font-weight:700}
 #fx2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:23}
 #giftHost textarea,#giftHost input[type=text],#giftHost select{width:100%;margin:4px 0 10px}
 #giftHost textarea{min-height:170px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(6,20,14,.7);font:20px/1.4 Caveat,cursive;color:var(--ivory)}
@@ -658,9 +662,11 @@ dialog select{width:100%;min-height:48px;border-radius:14px;border:1px solid var
     <div class="gbox big" id="gBox"><div class="glid"><i class="bow"></i></div><div class="gbody"></div><div class="gflash"></div></div>
     <div class="gitems" id="gItems"></div>
     <div class="gnote" id="gNote" hidden><div class="paper"><div class="hand" id="gHand"></div><div class="sig" id="gSig"></div></div></div>
+    <div class="gbtns gnotebtns" id="gNoteBtns" hidden><button class="btn" id="gNoteShare">Compartilhar o bilhete</button><button class="btn ghost" id="gNoteSave">Salvar imagem</button><button class="btn ghost" id="gNoteCopy">Copiar texto</button></div>
     <div class="gbtns"><button class="btn ghost" id="gAgain" hidden>Ver de novo</button><button class="btn" id="gClose">Fechar</button></div>
   </div>
 </div>
+<div id="noteView" hidden><div><img id="noteImg" alt="Bilhete de Natal"><p>Toque e segure a imagem para salvar ou compartilhar.</p><div class="gbtns" style="margin-top:0"><button class="btn" id="noteViewX">Fechar</button></div></div></div>
 <canvas id="fx2" hidden></canvas>
 <canvas id="fx" hidden></canvas>
 <div id="toast" role="status"></div>
@@ -1465,12 +1471,22 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'gClose') { giftRun++; $('#giftOpen').hidden = true; render(); return; }
+  if (t.id === 'gNoteShare') { noteAction('share'); return; }
+  if (t.id === 'gNoteSave') { noteAction('save'); return; }
+  if (t.id === 'gNoteCopy') { noteAction('copy'); return; }
+  if (t.id === 'noteViewX') { $('#noteView').hidden = true; return; }
+  if (t.dataset.gnote) {
+    const g = myGift(); if (!g) return;
+    try { const c = await rpc('bingo_natal_presente_abrir', { p_para: g.para }); app.lastGift = { content: c, de: nameOf(c.de) }; noteAction('share'); }
+    catch { toast('Não foi possível carregar o bilhete agora.'); }
+    return;
+  }
   if (t.id === 'gAgain') { const c = app.lastGift; if (c) openGift(c.content, c.de); return; }
   if (t.id === 'gPreview') { const f = giftFromForm(); app.lastGift = { content: f, de: nameOf(f.de) }; openGift(f, nameOf(f.de)); return; }
   if (t.id === 'gSave') {
     const f = giftFromForm();
     if (!f.itens.length) return toast('Escreva pelo menos um presente.');
-    try { await rpc('bingo_natal_presente_salvar', { p_pin: app.pin, p_para: f.para, p_de: f.de, p_itens: f.itens, p_bilhete: f.bilhete, p_visivel: f.visivel }); giftCfg = { para_id: f.para, de_id: f.de, itens: f.itens, bilhete: f.bilhete, visivel: f.visivel }; toast('Presente salvo!'); }
+    try { await rpc('bingo_natal_presente_salvar2', { p_pin: app.pin, p_para: f.para, p_de: f.de, p_itens: f.itens, p_bilhete: f.bilhete, p_visivel: f.visivel, p_quando: f.quando }); toast('Presente salvo!'); app.giftDirty = false; loadGiftCfg(true); }
     catch { toast('Não foi possível salvar o presente.'); }
     app.giftDirty = false; loadGifts(); return;
   }
@@ -1625,7 +1641,8 @@ $('#pixF').addEventListener('submit', async e => {
     else { $('#pixErr').textContent = 'Não foi possível enviar. Verifique a internet e tente de novo.'; }
   } finally { $('#pixGo').disabled = false; render(); }
 });
-$('#giftHost').addEventListener('input', () => { app.giftDirty = true; });
+$('#giftHost').addEventListener('input', e => { if (e.target.id !== 'gPara') app.giftDirty = true; });
+$('#giftHost').addEventListener('change', e => { if (e.target.id === 'gPara') { if (app.giftDirty) toast('As alterações não salvas foram descartadas.'); app.giftEditFor = e.target.value; app.giftDirty = false; renderGiftHost(true); } });
 $('#autoT').addEventListener('change', e => { app.auto = e.target.checked; LS.set('bingo-auto', app.auto); render(); });
 $('#globeT').addEventListener('change', e => { app.globe = e.target.checked; LS.set('bingo-globe', app.globe); if (app.globe) app.tab = 'caller'; render(); });
 document.addEventListener('submit', e => {
@@ -1637,7 +1654,7 @@ document.addEventListener('submit', e => {
 
 
 /* ---------- capa com contagem regressiva ---------- */
-const START = new Date('2026-12-24T22:00:00-03:00').getTime();
+const START = new Date('2026-12-24T21:00:00-03:00').getTime();
 let cdTimer = null, cdDone = false;
 const pad = n => String(n).padStart(2, '0');
 function closeCover() {
@@ -1921,12 +1938,13 @@ function renderAmigo(show) {
 
 
 /* ---------- presente especial (caixinha virtual) ---------- */
+const ICON_MONEY = `<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="17" width="46" height="28" rx="4" fill="#17643f" transform="rotate(-9 28 31)"/><rect x="11" y="21" width="46" height="28" rx="4" fill="#2fa36b"/><rect x="15" y="25" width="38" height="20" rx="3" fill="none" stroke="#c9f3da" stroke-width="1.6"/><circle cx="34" cy="35" r="7.5" fill="#c9f3da"/><text x="34" y="38.6" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#17643f">R$</text><path d="M52 6l1.8 4.6 4.7.6-3.6 3.1 1.1 4.7-4-2.6-4 2.6 1.1-4.7-3.6-3.1 4.7-.6z" fill="#f3dc9a"/></svg>`;
 const ICON_TURTLE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 27c-7-5-13-3-13 1 0 4 7 5 13 3z" fill="#3f9b74"/><path d="M47 27c7-5 13-3 13 1 0 4-7 5-13 3z" fill="#3f9b74"/><path d="M21 46c-5 2-8 7-6 9 3 2 7-2 9-6z" fill="#3f9b74"/><path d="M43 46c5 2 8 7 6 9-3 2-7-2-9-6z" fill="#3f9b74"/><path d="M32 52l-2 6 4-1z" fill="#3f9b74"/><ellipse cx="32" cy="13" rx="6.5" ry="7.5" fill="#55b48a"/><circle cx="29.3" cy="11" r="1.4" fill="#16261d"/><circle cx="34.7" cy="11" r="1.4" fill="#16261d"/><path d="M29.5 15.5q2.5 1.6 5 0" stroke="#16261d" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="17" ry="18" fill="#9c5a3c"/><ellipse cx="32" cy="36" rx="14" ry="15" fill="#c98a64"/><path d="M32 25l6 4v7l-6 4-6-4v-7z" fill="#e8b994"/><path d="M26 29l-7-2-2 8 7 3zM38 29l7-2 2 8-7 3zM26 43l-6 2 3 6 7-2zM38 43l6 2-3 6-7-2zM32 40v9" fill="#dba27d" stroke="#9c5a3c" stroke-width="1"/><ellipse cx="27" cy="27" rx="4" ry="2" fill="#fff" opacity=".22"/></svg>`;
 const ICON_BOOK = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h21a6 6 0 0 1 5 3v38a5 5 0 0 0-5-3H6z" fill="#1f4fa8"/><path d="M58 12H37a6 6 0 0 0-5 3v38a5 5 0 0 1 5-3h21z" fill="#2f63c4"/><path d="M11 19h15M11 25h13M11 31h14M38 19h15M38 25h13M38 31h14" stroke="#f3dc9a" stroke-width="2" stroke-linecap="round"/><path d="M32 15v38" stroke="#0e2f6e" stroke-width="2"/></svg>`, ICON_TEDDY = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="13" r="7" fill="#a8743f"/><circle cx="46" cy="13" r="7" fill="#a8743f"/><circle cx="18" cy="13" r="3.5" fill="#e6b98a"/><circle cx="46" cy="13" r="3.5" fill="#e6b98a"/><ellipse cx="32" cy="50" rx="16" ry="13" fill="#b9824a"/><ellipse cx="32" cy="52" rx="8" ry="7" fill="#e6b98a"/><circle cx="16" cy="44" r="5.5" fill="#a8743f"/><circle cx="48" cy="44" r="5.5" fill="#a8743f"/><circle cx="32" cy="25" r="15" fill="#b9824a"/><ellipse cx="32" cy="30" rx="7" ry="5" fill="#e6b98a"/><circle cx="26" cy="22" r="2" fill="#2a1d05"/><circle cx="38" cy="22" r="2" fill="#2a1d05"/><ellipse cx="32" cy="28" rx="2.6" ry="1.9" fill="#2a1d05"/><path d="M24 40l8 4 8-4-8 2.5z" fill="#b3122e"/></svg>`;
 app.gifts = []; app.giftSeen = {};
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const myGift = () => { const m = me(); return m && live() ? app.gifts.find(g => g.para === m.id && g.liberado) : null; };
-const itemIcon = n => /tartarug|turtle|pelucia|bichinho/.test(norm(n)) ? ICON_TURTLE : /livro|book/.test(norm(n)) ? ICON_BOOK : /pelucia|urso|bichinho|ursinho|teddy/.test(norm(n)) ? ICON_TEDDY : GIFT_SVG;
+const itemIcon = n => /\bpix\b|r\$|reais|dinheiro/.test(norm(n)) ? ICON_MONEY : /tartarug|turtle|pelucia|bichinho/.test(norm(n)) ? ICON_TURTLE : /livro|book/.test(norm(n)) ? ICON_BOOK : /pelucia|urso|bichinho|ursinho|teddy/.test(norm(n)) ? ICON_TEDDY : GIFT_SVG;
 let giftBusy = false;
 async function loadGifts() {
   if (!live() || giftBusy) return;
@@ -1951,11 +1969,11 @@ function renderGift() {
   const g = myGift(), slots = document.querySelectorAll('.giftslot');
   let html = '';
   if (g) {
-    const de = g.de ? nameOf(g.de) : 'seu amigo secreto', opened = g.aberto || LS.get('bingo-gift-open:' + g.para, false);
+    const de = g.de ? nameOf(g.de) : (g.tipo === 'fim' ? 'alguém especial' : 'seu amigo secreto'), opened = g.aberto || LS.get('bingo-gift-open:' + g.para, false);
     html = `<div class="giftcard"><div class="gbox ${g.pedido && !g.autorizado ? 'wait' : opened ? '' : 'wiggle'}"><div class="glid"><i class="bow"></i></div><div class="gbody"></div></div><div>
       <h3>${opened ? 'Seu presente de Natal' : `Um presente para você, ${esc(me().name)}!`}</h3>
-      <p>De: <b>${esc(de)}</b>, seu amigo secreto. ${opened ? '' : `São ${g.itens} surpresas dentro desta caixinha.`}</p>
-      ${opened ? `<button class="btn ghost" data-gopen="1">Abrir de novo</button>`
+      <p>${g.tipo === 'fim' ? `Um presente extra de <b>${esc(de)}</b>!` : `De: <b>${esc(de)}</b>, seu amigo secreto.`} ${opened ? '' : g.itens > 1 ? `São ${g.itens} surpresas dentro desta caixinha.` : 'Tem uma surpresa dentro desta caixinha.'}</p>
+      ${opened ? `<button class="btn" data-gnote="1">Salvar ou compartilhar o bilhete</button><button class="btn ghost" data-gopen="1" style="margin-top:8px">Abrir de novo</button>`
         : g.autorizado ? `<button class="btn" data-gopen="1">Abrir meu presente!</button>`
         : g.pedido ? `<span class="wait">Pedido enviado! Aguardando ${esc(de)} autorizar…</span>`
         : `<button class="btn" id="gAsk">Pedir para abrir</button>`}</div></div>`;
@@ -1968,43 +1986,66 @@ function renderGift() {
   renderGiftHost();
 }
 /* painel do anfitrião */
-let giftCfg = null, giftCfgAt = 0;
+let giftCfgAt = 0;
+app.giftList = []; app.giftEditFor = null;
 const DEFAULT_NOTE = 'Querida Laís,\n\nQue este Natal seja cheio de boas histórias e aprendizado, como este livro que lhe dou de presente, e de muitos abraços macios e quentinhos, como o deste bichinho que comprei com carinho!\n\nQue você continue espalhando essa alegria que ilumina a nossa família.\n\nFeliz Natal!\n\nCom amor,\nseu pai,';
-async function loadGiftCfg() {
-  if (!app.canCall || Date.now() - giftCfgAt < 15000) return;
+async function loadGiftCfg(force) {
+  if (!app.canCall || (!force && Date.now() - giftCfgAt < 15000)) return;
   giftCfgAt = Date.now();
-  try { const l = await rpc('bingo_natal_presente_ver', { p_pin: app.pin }); giftCfg = (l && l[0]) || null; renderGiftHost(true); } catch {}
+  try { app.giftList = (await rpc('bingo_natal_presente_ver', { p_pin: app.pin })) || []; renderGiftHost(true); } catch {}
 }
+const STATUS_TXT = st => !st ? 'ainda não salvo' : st.aberto ? 'aberto' : st.autorizado ? 'autorizado, esperando abrir' : st.pedido ? 'pediu para abrir' : st.liberado ? 'caixinha visível' : st.tipo === 'fim' ? 'escondido (aparece quando o amigo secreto terminar)' : 'escondido (aparece quando descobrir o amigo secreto)';
 function giftStatusHTML(para) {
   const st = app.gifts.find(x => x.para === para);
-  return (st ? `<p class="meta" style="margin:0 0 10px">Situação: <b style="color:var(--gold2)">${st.aberto ? 'aberto' : st.autorizado ? 'autorizado, esperando abrir' : st.pedido ? 'pediu para abrir' : st.liberado ? 'caixinha visível para ela' : 'escondido (aparece quando ela descobrir o amigo secreto)'}</b></p>` : '')
-    + `<div class="ctl" style="margin-top:0">${st?.pedido && !st.autorizado ? `<button class="btn" data-gauth="${esc(st.para)}">Autorizar abertura</button>` : st?.autorizado ? `<button class="btn ghost" data-gunauth="${esc(st.para)}">Desfazer autorização</button>` : ''}</div>`;
+  return `<p class="meta" style="margin:0 0 10px">Situação: <b style="color:var(--gold2)">${STATUS_TXT(st)}</b></p>`
+    + (st ? `<div class="ctl" style="margin-top:0">${st.autorizado ? `<button class="btn ghost" data-gunauth="${esc(st.para)}">Desfazer autorização</button>` : `<button class="btn${st.pedido ? '' : ' ghost'}" data-gauth="${esc(st.para)}">${st.pedido ? 'Autorizar abertura' : 'Autorizar já (abre sem pedir)'}</button>`}</div>` : '');
+}
+function giftDefaults(para) {
+  const players = S.players, nm = norm(players.find(p => p.id === para)?.name);
+  const de = app.pid || players.find(p => norm(p.name) === 'olavo')?.id;
+  if (nm.startsWith('lais')) return { para_id: para, de_id: de, itens: [{ nome: 'Um livro', texto: 'Para viajar por outras histórias.' }, { nome: 'Um bichinho de pelúcia', texto: 'Para abraçar nos dias frios e nos dias felizes.' }], bilhete: DEFAULT_NOTE, visivel: false, quando: 'acerto' };
+  return { para_id: para, de_id: de, itens: [], bilhete: '', visivel: false, quando: 'acerto' };
 }
 function renderGiftHost(force) {
   const box = $('#giftHost');
   box.hidden = !app.canCall || !live();
   if (box.hidden) return;
-  if (box.dataset.ready && !force) { const s = $('#gStat'); if (s) { const html = giftStatusHTML($('#gPara').value); if (s.innerHTML !== html) s.innerHTML = html; } return; }
+  if (box.dataset.ready && !force) {
+    const s = $('#gStat'); if (s) { const html = giftStatusHTML($('#gPara').value); if (s.innerHTML !== html) s.innerHTML = html; }
+    const l = $('#gList'); if (l) { const html = giftListHTML(); if (l.innerHTML !== html) l.innerHTML = html; }
+    return;
+  }
   if (force && app.giftDirty) return;
   box.dataset.ready = '1';
-  const players = S.players, laisId = (players.find(p => norm(p.name).startsWith('lais')) || players[0])?.id;
-  const c = giftCfg || { para_id: laisId, de_id: app.pid || players.find(p => norm(p.name) === 'olavo')?.id, itens: [{ nome: 'Um livro', texto: 'Para viajar por outras histórias.' }, { nome: 'Um bichinho de pelúcia', texto: 'Para abraçar nos dias frios e nos dias felizes.' }], bilhete: DEFAULT_NOTE, visivel: false };
+  const players = S.players;
+  const para = app.giftEditFor || app.giftList[0]?.para_id || (players.find(p => norm(p.name).startsWith('lais')) || players[0])?.id;
+  app.giftEditFor = para;
+  const c = app.giftList.find(g => g.para_id === para) || giftDefaults(para);
+  const saved = app.giftList.some(g => g.para_id === para);
   const opt = sel => players.map(p => `<option value="${esc(p.id)}"${p.id === sel ? ' selected' : ''}>${esc(p.name)}</option>`).join('');
   const it = c.itens || [];
-  box.innerHTML = `<h2>Presente especial</h2>
-    <p>Uma caixinha virtual que aparece no celular da pessoa. Ela pede para abrir, você autoriza e ela abre com confete, fogos e o bilhete. ${giftCfg ? '' : '<b style="color:var(--gold2)">Ainda não salvo.</b>'}</p>
-    <div id="gStat">${giftStatusHTML(c.para_id)}</div>
-    <label class="l" for="gPara">Para</label><select id="gPara">${opt(c.para_id)}</select>
+  box.innerHTML = `<h2>Presentes especiais</h2>
+    <p>Caixinhas virtuais que aparecem no celular da pessoa. Ela pede para abrir, você autoriza, e ela abre com confete, fogos e o bilhete.</p>
+    <div id="gList">${giftListHTML()}</div>
+    <label class="l" for="gPara">Presente para</label><select id="gPara">${opt(para)}</select>
+    ${saved ? '' : '<p class="meta" style="margin:-4px 0 10px;color:var(--gold2)">Novo presente: ainda não salvo.</p>'}
+    <div id="gStat">${giftStatusHTML(para)}</div>
     <label class="l" for="gDe">De</label><select id="gDe">${opt(c.de_id)}</select>
+    <label class="l" for="gQuando">Quando a caixinha aparece para a pessoa</label>
+    <select id="gQuando"><option value="acerto"${c.quando !== 'fim' ? ' selected' : ''}>Quando ela descobrir quem a tirou (presente do amigo secreto)</option><option value="fim"${c.quando === 'fim' ? ' selected' : ''}>Quando o amigo secreto terminar (presente extra)</option></select>
     <label class="l" for="gI1">Presente 1</label><input type="text" id="gI1" maxlength="60" value="${esc(it[0]?.nome || '')}"><input type="text" id="gT1" maxlength="140" placeholder="Uma frase sobre ele (opcional)" value="${esc(it[0]?.texto || '')}">
-    <label class="l" for="gI2">Presente 2</label><input type="text" id="gI2" maxlength="60" value="${esc(it[1]?.nome || '')}"><input type="text" id="gT2" maxlength="140" placeholder="Uma frase sobre ele (opcional)" value="${esc(it[1]?.texto || '')}">
-    <label class="l" for="gNoteI">Bilhete (aparece em letra de mão; a assinatura com o nome de quem dá vem no final)</label><textarea id="gNoteI" maxlength="1500">${esc(c.bilhete || '')}</textarea>
-    <label class="sw" style="width:100%;margin-bottom:10px"><input type="checkbox" id="gVis"${c.visivel ? ' checked' : ''}> Mostrar a caixinha agora (sem esperar ela descobrir o amigo secreto)</label>
-    <div class="ctl" style="margin-top:0"><button class="btn" id="gSave">Salvar presente</button><button class="btn ghost" id="gPreview">Ver como ela vai ver</button></div>`;
+    <label class="l" for="gI2">Presente 2 (opcional)</label><input type="text" id="gI2" maxlength="60" value="${esc(it[1]?.nome || '')}"><input type="text" id="gT2" maxlength="140" placeholder="Uma frase sobre ele (opcional)" value="${esc(it[1]?.texto || '')}">
+    <label class="l" for="gNoteI">Bilhete (opcional; aparece em letra de mão, com a assinatura de quem dá no final)</label><textarea id="gNoteI" maxlength="1500">${esc(c.bilhete || '')}</textarea>
+    <label class="sw" style="width:100%;margin-bottom:10px"><input type="checkbox" id="gVis"${c.visivel ? ' checked' : ''}> Mostrar a caixinha agora (sem esperar)</label>
+    <div class="ctl" style="margin-top:0"><button class="btn" id="gSave">Salvar presente</button><button class="btn ghost" id="gPreview">Ver como vai aparecer</button></div>`;
+}
+function giftListHTML() {
+  if (!app.giftList.length) return '';
+  return `<div class="amstat" style="margin:0 0 14px">${app.giftList.map(g => { const st = app.gifts.find(x => x.para === g.para_id); return `<span class="${st?.aberto ? 'ok' : ''}">${esc(nameOf(g.para_id))} · ${g.quando === 'fim' ? 'extra' : 'amigo secreto'} · ${esc(st?.aberto ? 'aberto' : st?.autorizado ? 'autorizado' : st?.pedido ? 'pediu' : st?.liberado ? 'visível' : 'escondido')}</span>`; }).join('')}</div>`;
 }
 function giftFromForm() {
   const itens = [['#gI1', '#gT1'], ['#gI2', '#gT2']].map(([a, b]) => ({ nome: $(a).value.trim(), texto: $(b).value.trim() })).filter(x => x.nome);
-  return { para: $('#gPara').value, de: $('#gDe').value, itens, bilhete: $('#gNoteI').value.trim(), visivel: $('#gVis').checked };
+  return { para: $('#gPara').value, de: $('#gDe').value, itens, bilhete: $('#gNoteI').value.trim(), visivel: $('#gVis').checked, quando: $('#gQuando').value };
 }
 /* fogos de artifício */
 function fireworks(ms = 4200) {
@@ -2034,7 +2075,7 @@ let giftRun = 0;
 async function openGift(content, deName) {
   const run = ++giftRun, ov = $('#giftOpen'), box = $('#gBox');
   ov.hidden = false; ov.scrollTop = 0;
-  box.className = 'gbox big'; $('#gItems').innerHTML = ''; $('#gNote').hidden = true; $('#gAgain').hidden = true; $('#gClose').hidden = true;
+  box.className = 'gbox big'; $('#gItems').innerHTML = ''; $('#gNote').hidden = true; $('#gNoteBtns').hidden = true; $('#gAgain').hidden = true; $('#gClose').hidden = true;
   const live_ = () => run === giftRun;
   await sleep(500); if (!live_()) return;
   box.classList.add('shake'); chime([523]); haptic(); await sleep(450); chime([659]); haptic(); await sleep(450); chime([784]); haptic(); await sleep(450);
@@ -2064,7 +2105,76 @@ async function openGift(content, deName) {
     for (const s of spans) { if (!live_()) return; s.classList.add('on'); await sleep(s.textContent.trim() ? 750 : 250); }
     $('#gSig').classList.add('on');
   }
-  $('#gAgain').hidden = false; $('#gClose').hidden = false;
+  $('#gNoteBtns').hidden = !content.bilhete; $('#gAgain').hidden = false; $('#gClose').hidden = false;
+  if (content.bilhete) app.noteCache = { key: content.bilhete + '|' + deName, p: noteBlob(content, deName) };
+}
+
+
+/* ---------- bilhete como imagem (salvar / compartilhar) ---------- */
+function svgImg(svg) { return new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" ')); }); }
+function wrapLines(x, text, max) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    if (!para.trim()) { out.push(''); continue; }
+    let line = '';
+    for (const w of para.split(/\s+/)) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; }
+    out.push(line);
+  }
+  return out;
+}
+async function noteBlob(content, deName) {
+  try { await Promise.all([document.fonts.load('54px Caveat'), document.fonts.load('700 66px Caveat'), document.fonts.load('800 60px Cinzel'), document.fonts.load('600 26px Manrope')]); } catch {}
+  const W = 1080, pad = 70, inner = 74, lineH = 74, fs = 54;
+  const cv = document.createElement('canvas'), x = cv.getContext('2d');
+  x.font = `500 ${fs}px Caveat`;
+  const lines = wrapLines(x, content.bilhete || '', W - 2 * pad - 2 * inner);
+  const paperTop = 230, textTop = paperTop + 96, paperH = 96 + lines.length * lineH + 130, iconsY = paperTop + paperH + 40, H = iconsY + 250;
+  cv.width = W; cv.height = H;
+  // fundo
+  let g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#0f3a29'); g.addColorStop(1, '#06140e'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  g = x.createRadialGradient(W / 2, 0, 50, W / 2, 0, W); g.addColorStop(0, 'rgba(243,220,154,.25)'); g.addColorStop(1, 'rgba(243,220,154,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 140; i++) { x.fillStyle = `rgba(243,220,154,${.15 + Math.random() * .6})`; x.beginPath(); x.arc(Math.random() * W, Math.random() * H, Math.random() * 2.4 + .4, 0, 7); x.fill(); }
+  x.strokeStyle = 'rgba(214,178,94,.7)'; x.lineWidth = 3; x.strokeRect(24, 24, W - 48, H - 48); x.strokeStyle = 'rgba(214,178,94,.3)'; x.lineWidth = 1.5; x.strokeRect(36, 36, W - 72, H - 72);
+  // título
+  const gold = x.createLinearGradient(0, 70, 0, 160); gold.addColorStop(0, '#fff2c4'); gold.addColorStop(.5, '#e2c06b'); gold.addColorStop(1, '#a8822f');
+  x.textAlign = 'center'; x.fillStyle = gold; x.font = '800 64px Cinzel'; x.fillText('FELIZ NATAL', W / 2, 135);
+  x.fillStyle = '#f3dc9a'; x.font = '600 26px Manrope'; x.fillText('24 de dezembro de 2026', W / 2, 180);
+  // papel
+  x.save(); x.shadowColor = 'rgba(0,0,0,.55)'; x.shadowBlur = 40; x.shadowOffsetY = 18;
+  g = x.createLinearGradient(0, paperTop, 0, paperTop + paperH); g.addColorStop(0, '#fffaf0'); g.addColorStop(1, '#f2e6cb'); x.fillStyle = g; x.fillRect(pad, paperTop, W - 2 * pad, paperH); x.restore();
+  x.strokeStyle = 'rgba(70,110,160,.25)'; x.lineWidth = 2;
+  for (let y = textTop + 16; y < paperTop + paperH - 30; y += lineH) { x.beginPath(); x.moveTo(pad + 20, y); x.lineTo(W - pad - 20, y); x.stroke(); }
+  x.strokeStyle = 'rgba(200,60,80,.3)'; x.beginPath(); x.moveTo(pad + inner - 18, paperTop + 20); x.lineTo(pad + inner - 18, paperTop + paperH - 20); x.stroke();
+  x.save(); x.translate(W / 2, paperTop + 6); x.rotate(-.03); x.fillStyle = 'rgba(243,220,154,.85)'; x.fillRect(-90, -22, 180, 44); x.restore();
+  // texto
+  x.textAlign = 'left'; x.fillStyle = '#2b2118'; x.font = `500 ${fs}px Caveat`;
+  lines.forEach((l, i) => x.fillText(l, pad + inner, textTop + i * lineH));
+  if (deName) { x.textAlign = 'right'; x.fillStyle = '#7b0a1d'; x.font = '700 66px Caveat'; x.fillText(deName, W - pad - inner, textTop + lines.length * lineH + 40); }
+  // presentes
+  const its = (content.itens || []).slice(0, 3);
+  const imgs = await Promise.all(its.map(it => svgImg(itemIcon(it.nome))));
+  const n = imgs.filter(Boolean).length, size = 150, gap = 60, total = n * size + (n - 1) * gap;
+  let px = (W - total) / 2;
+  imgs.forEach(im => { if (!im) return; x.drawImage(im, px, iconsY, size, size); px += size + gap; });
+  x.textAlign = 'center'; x.fillStyle = 'rgba(243,220,154,.8)'; x.font = '600 24px Manrope'; x.fillText('Bingo de Natal em família', W / 2, H - 50);
+  return new Promise(r => cv.toBlob(r, 'image/png'));
+}
+const noteFileName = () => `bilhete-de-natal-${norm(me()?.name || 'familia').replace(/[^a-z0-9]+/g, '-')}.png`;
+async function noteAction(kind) {
+  const c = app.lastGift; if (!c?.content?.bilhete) return toast('Bilhete não encontrado.');
+  if (kind === 'copy') { toast((await copyText(c.content.bilhete + (c.de ? '\n' + c.de : ''))) ? 'Texto do bilhete copiado!' : 'Não foi possível copiar.'); return; }
+  const key = c.content.bilhete + '|' + c.de;
+  if (app.noteCache?.key !== key) { toast('Preparando a imagem…'); app.noteCache = { key, p: noteBlob(c.content, c.de) }; }
+  const blob = await app.noteCache.p; if (!blob) return toast('Não foi possível criar a imagem.');
+  const file = new File([blob], noteFileName(), { type: 'image/png' });
+  if (kind === 'share') {
+    try {
+      if (navigator.canShare?.({ files: [file] })) { await navigator.share({ files: [file], title: 'Meu bilhete de Natal', text: 'Meu bilhete de Natal 🎄' }); return; }
+    } catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  // salvar: baixa o arquivo e também mostra a imagem (no iPhone, tocar e segurar salva nas Fotos)
+  try { const u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); } catch {}
+  const r = new FileReader(); r.onload = () => { $('#noteImg').src = r.result; $('#noteView').hidden = false; }; r.readAsDataURL(blob);
 }
 
 /* ---------- connection ---------- */
