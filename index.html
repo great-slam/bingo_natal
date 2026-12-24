@@ -1919,11 +1919,12 @@ function renderAmigo(show) {
 
 
 /* ---------- presente especial (caixinha virtual) ---------- */
+const ICON_TURTLE = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M17 27c-7-5-13-3-13 1 0 4 7 5 13 3z" fill="#3f9b74"/><path d="M47 27c7-5 13-3 13 1 0 4-7 5-13 3z" fill="#3f9b74"/><path d="M21 46c-5 2-8 7-6 9 3 2 7-2 9-6z" fill="#3f9b74"/><path d="M43 46c5 2 8 7 6 9-3 2-7-2-9-6z" fill="#3f9b74"/><path d="M32 52l-2 6 4-1z" fill="#3f9b74"/><ellipse cx="32" cy="13" rx="6.5" ry="7.5" fill="#55b48a"/><circle cx="29.3" cy="11" r="1.4" fill="#16261d"/><circle cx="34.7" cy="11" r="1.4" fill="#16261d"/><path d="M29.5 15.5q2.5 1.6 5 0" stroke="#16261d" stroke-width="1.2" fill="none" stroke-linecap="round"/><ellipse cx="32" cy="36" rx="17" ry="18" fill="#9c5a3c"/><ellipse cx="32" cy="36" rx="14" ry="15" fill="#c98a64"/><path d="M32 25l6 4v7l-6 4-6-4v-7z" fill="#e8b994"/><path d="M26 29l-7-2-2 8 7 3zM38 29l7-2 2 8-7 3zM26 43l-6 2 3 6 7-2zM38 43l6 2-3 6-7-2zM32 40v9" fill="#dba27d" stroke="#9c5a3c" stroke-width="1"/><ellipse cx="27" cy="27" rx="4" ry="2" fill="#fff" opacity=".22"/></svg>`;
 const ICON_BOOK = `<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 12h21a6 6 0 0 1 5 3v38a5 5 0 0 0-5-3H6z" fill="#1f4fa8"/><path d="M58 12H37a6 6 0 0 0-5 3v38a5 5 0 0 1 5-3h21z" fill="#2f63c4"/><path d="M11 19h15M11 25h13M11 31h14M38 19h15M38 25h13M38 31h14" stroke="#f3dc9a" stroke-width="2" stroke-linecap="round"/><path d="M32 15v38" stroke="#0e2f6e" stroke-width="2"/></svg>`, ICON_TEDDY = `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="18" cy="13" r="7" fill="#a8743f"/><circle cx="46" cy="13" r="7" fill="#a8743f"/><circle cx="18" cy="13" r="3.5" fill="#e6b98a"/><circle cx="46" cy="13" r="3.5" fill="#e6b98a"/><ellipse cx="32" cy="50" rx="16" ry="13" fill="#b9824a"/><ellipse cx="32" cy="52" rx="8" ry="7" fill="#e6b98a"/><circle cx="16" cy="44" r="5.5" fill="#a8743f"/><circle cx="48" cy="44" r="5.5" fill="#a8743f"/><circle cx="32" cy="25" r="15" fill="#b9824a"/><ellipse cx="32" cy="30" rx="7" ry="5" fill="#e6b98a"/><circle cx="26" cy="22" r="2" fill="#2a1d05"/><circle cx="38" cy="22" r="2" fill="#2a1d05"/><ellipse cx="32" cy="28" rx="2.6" ry="1.9" fill="#2a1d05"/><path d="M24 40l8 4 8-4-8 2.5z" fill="#b3122e"/></svg>`;
 app.gifts = []; app.giftSeen = {};
 const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const myGift = () => { const m = me(); return m && live() ? app.gifts.find(g => g.para === m.id && g.liberado) : null; };
-const itemIcon = n => /livro|book/.test(norm(n)) ? ICON_BOOK : /pelucia|urso|bichinho|ursinho|teddy/.test(norm(n)) ? ICON_TEDDY : GIFT_SVG;
+const itemIcon = n => /tartarug|turtle|pelucia|bichinho/.test(norm(n)) ? ICON_TURTLE : /livro|book/.test(norm(n)) ? ICON_BOOK : /pelucia|urso|bichinho|ursinho|teddy/.test(norm(n)) ? ICON_TEDDY : GIFT_SVG;
 let giftBusy = false;
 async function loadGifts() {
   if (!live() || giftBusy) return;
@@ -1966,7 +1967,7 @@ function renderGift() {
 }
 /* painel do anfitrião */
 let giftCfg = null, giftCfgAt = 0;
-const DEFAULT_NOTE = 'Querida Laís,\n\nQue este Natal seja cheio de boas histórias, como as que moram nos livros, e de abraços macios, como o deste bichinho.\n\nQue você continue espalhando essa alegria que ilumina a nossa família.\n\nFeliz Natal!\nCom carinho,';
+const DEFAULT_NOTE = 'Querida Laís,\n\nQue este Natal seja cheio de boas histórias e aprendizado, como este livro que lhe dou de presente, e de muitos abraços macios e quentinhos, como o deste bichinho que comprei com carinho!\n\nQue você continue espalhando essa alegria que ilumina a nossa família.\n\nFeliz Natal!\n\nCom amor,\nseu pai,';
 async function loadGiftCfg() {
   if (!app.canCall || Date.now() - giftCfgAt < 15000) return;
   giftCfgAt = Date.now();
