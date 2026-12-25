@@ -1911,7 +1911,7 @@ function renderAmigo(show) {
         <div class="amstat">${ids.map(id => `<span class="${reg.has(id) ? 'ok' : ''}">${reg.has(id) ? '✓' : '…'} ${esc(nameOf(id))}</span>`).join('')}</div>
         <p style="margin:12px 0 0"><button class="linkb" id="amEdit">Corrigir quem eu tirei ou minhas dicas</button></p></div>`;
     } else if (app.am.step === 'tips' && app.am.pick) {
-      body.innerHTML = `<div class="amcard"><h2>Dicas sobre você</h2><p>Escreva até 3 dicas sobre <b>você</b>, para ${esc(nameOf(app.am.pick))} tentar descobrir que foi você. Elas aparecem uma por rodada. Pode deixar em branco.</p>
+      if (!(body.querySelector('#amSave') && body.dataset.tips === app.am.pick)) body.dataset.tips = app.am.pick, body.innerHTML = `<div class="amcard"><h2>Dicas sobre você</h2><p>Escreva até 3 dicas sobre <b>você</b>, para ${esc(nameOf(app.am.pick))} tentar descobrir que foi você. Elas aparecem uma por rodada. Pode deixar em branco.</p>
         <textarea id="amT1" maxlength="140" placeholder="Ex.: Adoro jogar tênis"></textarea><textarea id="amT2" maxlength="140" placeholder="Ex.: Sempre chego atrasado(a)"></textarea><textarea id="amT3" maxlength="140" placeholder="Ex.: Sou fã de chocolate"></textarea>
         <button class="btn" id="amSave" style="width:100%">Guardar em segredo</button>
         <p style="margin:10px 0 0"><button class="linkb" id="amBack">Voltar</button></p></div>`;
