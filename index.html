@@ -1491,6 +1491,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (t.id === 'gAgain') { const c = app.lastGift; if (c) openGift(c.content, c.de); return; }
+  if (t.dataset.gview) { const g = app.giftList.find(x => x.para_id === t.dataset.gview); if (g) { const f = { para: g.para_id, de: g.de_id, itens: g.itens || [], bilhete: g.bilhete || '', visivel: g.visivel, quando: g.quando }; app.lastGift = { content: f, de: nameOf(f.de) }; openGift(f, nameOf(f.de)); } return; }
   if (t.id === 'gPreview') { const f = giftFromForm(); app.lastGift = { content: f, de: nameOf(f.de) }; openGift(f, nameOf(f.de)); return; }
   if (t.id === 'gSave') {
     const f = giftFromForm();
@@ -2017,7 +2018,7 @@ const DEFAULT_NOTE = 'Querida Laís,\n\nQue este Natal seja cheio de boas histó
 async function loadGiftCfg(force) {
   if (!app.canCall || (!force && Date.now() - giftCfgAt < 15000)) return;
   giftCfgAt = Date.now();
-  try { app.giftList = (await rpc('bingo_natal_presente_ver', { p_pin: app.pin })) || []; renderGiftHost(true); } catch {}
+  try { app.giftList = (await rpc('bingo_natal_presente_ver', { p_pin: app.pin })) || []; app.giftCfgLoaded = true; renderGiftHost(true); } catch {}
 }
 const STATUS_TXT = st => !st ? 'ainda não salvo' : st.aberto ? 'aberto' : st.autorizado ? 'autorizado, esperando abrir' : st.pedido ? 'pediu para abrir' : st.liberado ? 'caixinha visível' : st.tipo === 'fim' ? 'escondido (aparece quando o amigo secreto terminar)' : 'escondido (aparece quando descobrir o amigo secreto)';
 function giftStatusHTML(para) {
@@ -2041,6 +2042,7 @@ function renderGiftHost(force) {
     return;
   }
   if (force && app.giftDirty) return;
+  if (!app.giftCfgLoaded) { box.innerHTML = '<h2>Presentes especiais</h2><p>Carregando os presentes…</p>'; if (Date.now() - giftCfgAt > 3000) loadGiftCfg(true); return; }
   box.dataset.ready = '1';
   const players = S.players;
   const para = app.giftEditFor || app.giftList[0]?.para_id || (players.find(p => norm(p.name).startsWith('lais')) || players[0])?.id;
@@ -2066,7 +2068,7 @@ function renderGiftHost(force) {
 }
 function giftListHTML() {
   if (!app.giftList.length) return '';
-  return `<div class="amstat" style="margin:0 0 14px">${app.giftList.map(g => { const st = app.gifts.find(x => x.para === g.para_id); return `<span class="${st?.aberto ? 'ok' : ''}">${esc(nameOf(g.para_id))} · ${g.quando === 'fim' ? 'extra' : 'amigo secreto'} · ${esc(st?.aberto ? 'aberto' : st?.autorizado ? 'autorizado' : st?.pedido ? 'pediu' : st?.liberado ? 'visível' : 'escondido')}</span>`; }).join('')}</div>`;
+  return `<div class="ctl" style="margin:0 0 10px">${app.giftList.map(g => `<button class="btn" data-gview="${esc(g.para_id)}">Ver presente: ${esc(nameOf(g.para_id))}</button>`).join('')}</div><div class="amstat" style="margin:0 0 14px">${app.giftList.map(g => { const st = app.gifts.find(x => x.para === g.para_id); return `<span class="${st?.aberto ? 'ok' : ''}">${esc(nameOf(g.para_id))} · ${g.quando === 'fim' ? 'extra' : 'amigo secreto'} · ${esc(st?.aberto ? 'aberto' : st?.autorizado ? 'autorizado' : st?.pedido ? 'pediu' : st?.liberado ? 'visível' : 'escondido')}</span>`; }).join('')}</div>`;
 }
 function giftFromForm() {
   const itens = [['#gI1', '#gT1'], ['#gI2', '#gT2']].map(([a, b]) => ({ nome: $(a).value.trim(), texto: $(b).value.trim() })).filter(x => x.nome);
